@@ -1,1 +1,27 @@
-# Rova-foundation
+# ROVA Foundation website
+
+A five-page website (Home, About, Our Work, Outreach, Get Involved) in plain HTML, CSS and JavaScript.
+No frameworks and no build tools are needed to edit it.
+
+## Folder layout
+
+    index.html        all five pages; each page is one <div class="view"> block
+    css/styles.css    all styling, in numbered sections; brand colours are at the top
+    js/main.js        switches pages using the #hash in the address (#about, #work ...)
+    images/           the logo and all photos
+    build.py          optional: bundles everything into one file (dist/rova-foundation.html)
+    dist/             the bundled single-file version
+
+## Common edits
+
+- Change text: open index.html and search for the sentence.
+- Change colours: edit the variables in section 1 of css/styles.css.
+- Swap a photo: replace the file in images/ and keep the same file name (4:3 landscape works best).
+- Add a gallery photo: copy one <figure class="pic"> block inside <div class="gal"> in the Outreach page.
+- Contact details: Get Involved page, "Contact" section.
+
+## Notes
+
+- The photos currently in the site are Unsplash stock images. Replace them with photos from the
+  4 December 2026 outreach, and add a portrait of Chief and Mrs. Ajayi on the About page.
+- Fonts (Fraunces, Instrument Sans, Montserrat) load from Google Fonts.
