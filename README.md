@@ -18,6 +18,7 @@ No frameworks and no build tools are needed to edit it.
 - Change colours: edit the variables in section 1 of css/styles.css.
 - Swap a photo: replace the file in images/ and keep the same file name (4:3 landscape works best).
 - Add a gallery photo: copy one <figure class="pic"> block inside <div class="gal"> in the Outreach page.
+- Add a blog story: copy one <article class="post"> block on the Blog page and one <a class="post-card"> block in the home page carousel.
 - Contact details: Get Involved page, "Contact" section.
 
 ## Notes

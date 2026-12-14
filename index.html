@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=7">
+    <link rel="stylesheet" href="css/styles.css?v=8">
   </head>
   <body>
     <!-- SITE HEADER: logo and main navigation -->
@@ -22,6 +22,7 @@
           <a href="#about">About</a>
           <a href="#work">Our Work</a>
           <a href="#outreach">Outreach</a>
+          <a href="#blog">Blog</a>
           <a class="nav-cta" href="#involve">Get Involved</a>
         </nav>
       </div>
@@ -176,6 +177,67 @@
           </div>
         </section>
 
+        <!-- SECTION: From the blog (carousel; script in js/main.js) -->
+        <section class="alt">
+          <div class="wrap blog-head">
+            <div>
+              <span class="eyebrow">Blog</span>
+              <h2>Stories from the Foundation</h2>
+              <p>Updates, reflections and the thinking behind our outreach.</p>
+            </div>
+            <div class="carousel-nav">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="Previous posts">←</button>
+              <button type="button" class="car-btn" data-dir="1" aria-label="Next posts">→</button>
+            </div>
+          </div>
+          <div class="carousel" tabindex="0" role="region" aria-label="Blog posts">
+            <a class="post-card" href="#blog">
+              <img src="images/classroom.jpg" alt="Children smiling at their desks in a classroom" width="640" height="480" loading="lazy">
+              <span class="post-shade" aria-hidden="true"></span>
+              <div class="post-text">
+                <span class="post-tag">Outreach</span>
+                <h3>Our first outreach: exercise books and socks for L.A. Primary School</h3>
+                <p>On 4 December 2026 the Foundation visited the celebrant’s alma mater and gave pupils exercise books and socks.</p>
+                <span class="post-more">Read more →</span>
+              </div>
+            </a>
+            <a class="post-card" href="#blog">
+              <img src="images/sharing-fruit.jpg" alt="Hands passing fruit from one person to another" width="640" height="480" loading="lazy">
+              <span class="post-shade" aria-hidden="true"></span>
+              <div class="post-text">
+                <span class="post-tag">Reflection</span>
+                <h3>Small gifts, big message</h3>
+                <p>Modest items with lasting meaning: why a notebook and a pair of socks say that every child deserves support.</p>
+                <span class="post-more">Read more →</span>
+              </div>
+            </a>
+            <a class="post-card" href="#blog">
+              <img src="images/joyful-kids.jpg" alt="Joyful children reaching toward the camera" width="640" height="480" loading="lazy">
+              <span class="post-shade" aria-hidden="true"></span>
+              <div class="post-text">
+                <span class="post-tag">Reflection</span>
+                <h3>Remembering one’s roots</h3>
+                <p>True philanthropy begins by identifying needs, and by giving back to the places that shaped us.</p>
+                <span class="post-more">Read more →</span>
+              </div>
+            </a>
+            <a class="post-card" href="#blog">
+              <img src="images/mission-stacked-hands.jpg" alt="Hands stacked together in a circle" width="1000" height="563" loading="lazy">
+              <span class="post-shade" aria-hidden="true"></span>
+              <div class="post-text">
+                <span class="post-tag">Values</span>
+                <h3>The values behind ROVA</h3>
+                <p>Humility, integrity, godliness, honesty and selfless service: the virtues that inspired the Foundation.</p>
+                <span class="post-more">Read more →</span>
+              </div>
+            </a>
+          </div>
+          <div class="car-dots"></div>
+          <div class="wrap">
+            <a class="btn more" href="#blog">Read all stories</a>
+          </div>
+        </section>
+
         <!-- SECTION 07: Our vision and legacy -->
         <section class="closing">
           <div class="wrap">
@@ -217,7 +279,7 @@
             <a class="btn dark" href="#involve">Ways to help</a>
           </div>
         </div>
-    </div>
+      </div>
 
       <!-- PAGE: About  (#about) -->
       <div class="view" id="about" data-title="About">
@@ -424,6 +486,70 @@
         </section>
       </div>
 
+      <!-- PAGE: Blog  (#blog) -->
+      <div class="view" id="blog" data-title="Blog">
+        <!-- SECTION: Page heading -->
+        <div class="page-h">
+          <div class="wrap">
+            <h1>Blog</h1>
+            <p>Stories and reflections from the Foundation.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Stories (to add a story, copy one <article> block) -->
+        <section>
+          <div class="wrap">
+            <article class="post">
+              <figure class="pic">
+                <img src="images/classroom.jpg" alt="Children smiling at their desks in a classroom" width="640" height="480" loading="lazy">
+              </figure>
+              <div>
+                <span class="eyebrow">Outreach</span>
+                <h2>Our first outreach: exercise books and socks for L.A. Primary School</h2>
+                <p>On 4 December 2026, the ROVA Foundation began its outreach with a visit to the celebrant’s alma mater, L.A. Primary School, Erijiyan-Ekiti.</p>
+                <p>During this maiden outreach, exercise books and socks were distributed to pupils as practical expressions of love, generosity and encouragement.</p>
+                <p>The pupils and teachers received the Foundation’s kind gestures with immense joy and appreciation. The visit brought smiles to the faces of the beneficiaries and rekindled the spirit of giving, community solidarity and the importance of remembering one’s roots.</p>
+              </div>
+            </article>
+            <article class="post">
+              <figure class="pic">
+                <img src="images/sharing-fruit.jpg" alt="Hands passing fruit from one person to another" width="640" height="480" loading="lazy">
+              </figure>
+              <div>
+                <span class="eyebrow">Reflection</span>
+                <h2>Small gifts, big message</h2>
+                <p>Although exercise books and socks may appear modest, their significance goes beyond their material value. The exercise books will support the pupils’ learning activities, while the socks provide essential personal items that contribute to their comfort and well-being.</p>
+                <p>The gesture also carries a powerful message: that education deserves encouragement, that every child deserves support, and that no community should be forgotten in the pursuit of societal progress.</p>
+              </div>
+            </article>
+            <article class="post">
+              <figure class="pic">
+                <img src="images/joyful-kids.jpg" alt="Joyful children reaching toward the camera" width="640" height="480" loading="lazy">
+              </figure>
+              <div>
+                <span class="eyebrow">Reflection</span>
+                <h2>Remembering one’s roots</h2>
+                <p>True philanthropy begins with identifying needs and taking practical steps to address them. It also means giving back to the very community and institutions that contributed to shaping one’s journey in life.</p>
+                <p>Chief R. O. Ajayi began his own educational journey at L.A. Anglican Primary School, Erijiyan-Ekiti, where the foundation of his life’s journey was laid. It was the first place the Foundation chose to visit.</p>
+              </div>
+            </article>
+            <article class="post">
+              <figure class="pic">
+                <img src="images/mission-stacked-hands.jpg" alt="Hands stacked together in a circle" width="1000" height="563" loading="lazy">
+              </figure>
+              <div>
+                <span class="eyebrow">Values</span>
+                <h2>The values behind ROVA</h2>
+                <p>Chief and Mrs. R. O. Ajayi are distinguished personalities whose lives exemplify humility, integrity, godliness, honesty and selfless service to humanity.</p>
+                <p>Over the years, the couple have demonstrated exemplary leadership through love, discipline, purposeful living and unwavering commitment to God’s work. Their integrity in business, dedication to family values and passion for humanity have positively influenced lives and nurtured generations.</p>
+                <p>Their remarkable virtues and commitment to service inspired the establishment of the Rufus Olu Victoria Ajayi Foundation (ROVA).</p>
+              </div>
+            </article>
+            <p class="note">Photos on this page are illustrative. Pictures from our own outreach will be added.</p>
+          </div>
+        </section>
+      </div>
+
       <!-- PAGE: Get Involved  (#involve) -->
       <div class="view" id="involve" data-title="Get Involved">
         <!-- SECTION: Page heading -->
@@ -515,6 +641,7 @@
           <ul>
             <li><a href="#outreach">Recent outreach</a></li>
             <li><a href="#outreach">Photo gallery</a></li>
+            <li><a href="#blog">Blog</a></li>
           </ul>
         </div>
         <div>
@@ -547,6 +674,7 @@
           <ul>
             <li><a href="#outreach">Recent outreach</a></li>
             <li><a href="#outreach">Photo gallery</a></li>
+            <li><a href="#blog">Blog</a></li>
           </ul>
         </details>
         <details>
