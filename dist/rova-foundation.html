@@ -231,7 +231,7 @@ section {
 .hero .wrap {
   width: 100%;
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
+  grid-template-columns: 1fr 500px;   /* text on the left, 500px photo on the right */
   gap: clamp(40px, 7vw, 96px);
   align-items: center;
 }
@@ -242,6 +242,9 @@ section {
   opacity: .93;
 }
 .hero .pic {                       /* hero photo with a hard gold offset shadow */
+  width: 500px;
+  max-width: 100%;
+  justify-self: end;
   border-radius: 0;
   box-shadow: 14px 14px 0 var(--gold-soft);
 }
@@ -622,6 +625,11 @@ dd {
 
 
 /* 12. MOBILE (screens 860px wide or less) ------------------------------ */
+@media (max-width: 1040px) {       /* hero stacks: text first, photo underneath */
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .pic { justify-self: start; }
+}
+
 @media (max-width: 860px) {
   .hero .wrap,
   .cols,
