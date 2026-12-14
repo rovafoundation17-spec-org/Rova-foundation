@@ -23,7 +23,7 @@ def swap_src(match):
 html = re.sub(r'src="(images/[^"]+)"', swap_src, html)
 
 image_lines = ',\n'.join(f'  "{k}": "{v}"' for k, v in images.items())
-html = html.replace('<link rel="stylesheet" href="css/styles.css">', f'<style>\n{css}</style>')
+html = re.sub(r'<link rel="stylesheet" href="css/styles\.css[^"]*">', lambda m: f'<style>\n{css}</style>', html)
 html = html.replace(
     '<script src="js/main.js"></script>',
     f'<script>\n{js}</script>\n'
