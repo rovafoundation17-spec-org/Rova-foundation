@@ -221,7 +221,7 @@ section {
 .hero .wrap {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr min(600px, 46vw);   /* text on the left, photo up to 600px on the right */
+  grid-template-columns: 1fr min(500px, 46vw);   /* text on the left, photo up to 500px on the right */
   gap: clamp(40px, 7vw, 96px);
   align-items: center;
 }
@@ -231,9 +231,9 @@ section {
   font-size: 1.2rem;
   opacity: .93;
 }
-.hero .pic {                       /* hero photo, up to 600px wide */
+.hero .pic {                       /* hero photo, up to 500px wide */
   width: 100%;
-  max-width: 600px;
+  max-width: 500px;
   justify-self: end;
   border-radius: 0;
 }
