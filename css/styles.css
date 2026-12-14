@@ -209,13 +209,17 @@ section {
 
 
 /* 5. BANNERS ----------------------------------------------------------- */
-.hero {                            /* big banner on the home page */
+.hero {                            /* big banner on the home page, full screen height */
+  display: flex;
+  align-items: center;             /* centres the content vertically */
+  min-height: 100vh;
+  min-height: 100svh;              /* accounts for phone browser bars */
   background: var(--green);
   color: var(--on-green);
-  border-bottom: 6px solid var(--gold-soft);
-  padding: clamp(64px, 9vw, 130px) 0 clamp(72px, 10vw, 140px);
+  padding: clamp(64px, 9vw, 130px) 0;
 }
 .hero .wrap {
+  width: 100%;
   display: grid;
   grid-template-columns: 1.15fr .85fr;
   gap: clamp(40px, 7vw, 96px);
