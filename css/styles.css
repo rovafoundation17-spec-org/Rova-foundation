@@ -330,6 +330,23 @@ footer .wrap {
 }
 
 
+/* 9b. HOME PAGE EXTRAS -------------------------------------------------- */
+.values {                          /* row of five values */
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+}
+.values div {
+  border-top: 4px solid var(--gold);
+  padding-top: 14px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.more { margin-top: 28px; }        /* button placed under a list or gallery */
+
+
 /* 10. MOBILE (screens 760px wide or less) ------------------------------ */
 @media (max-width: 760px) {
   .hero .wrap,
@@ -341,5 +358,6 @@ footer .wrap {
   }
   .cols > h2 { position: static; }
   .gal { grid-template-columns: 1fr 1fr; }
+  .values { grid-template-columns: 1fr 1fr; }
   section { padding: 52px 0; }
 }
