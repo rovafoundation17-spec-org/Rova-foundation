@@ -6,25 +6,31 @@
     <title>ROVA Foundation – Touching Lives, Restoring Hope</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=9">
   </head>
   <body>
-    <!-- SITE HEADER: logo and main navigation -->
+    <!-- SITE HEADER: light floating navigation bar on the dark green page background -->
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="#home" aria-label="ROVA Foundation home">
-          <img id="logo" src="images/logo.png" alt>
-          <span class="wm"><b>ROVA</b><span>FOUNDATION</span></span>
-        </a>
-        <nav aria-label="Main">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#work">Our Work</a>
-          <a href="#outreach">Outreach</a>
-          <a href="#blog">Blog</a>
-          <a class="nav-cta" href="#involve">Get Involved</a>
-        </nav>
+        <div class="navbar">
+          <a class="brand" href="#home" aria-label="ROVA Foundation home">
+            <img id="logo" src="images/logo.png" alt="">
+            <span class="wm"><b>ROVA</b><span>FOUNDATION</span></span>
+          </a>
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+          <div class="nav-panel" id="site-nav">
+            <nav aria-label="Main">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#work">Our Work</a>
+              <a href="#outreach">Outreach</a>
+              <a href="#blog">Blog</a>
+              <a href="#involve">Contact</a>
+            </nav>
+            <a class="donate" href="#involve">Donate Now <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -32,22 +38,44 @@
     <main>
       <!-- PAGE: Touching Lives, Restoring Hope  (#home) -->
       <div class="view" id="home" data-title="Touching Lives, Restoring Hope">
-        <!-- SECTION: Hero banner -->
+        <!-- SECTION 01: Hero. Three columns: text on the left, portrait photo with stat card in the middle, side column on the right. The headline lines sit on blocks that overlap the photo. -->
         <div class="hero">
           <div class="wrap">
-            <div>
-              <span class="eyebrow">Rufus Olu Victoria Ajayi Foundation</span>
-              <h1>Touching lives, restoring hope.</h1>
-              <p>
-                The Rufus Olu Victoria Ajayi Foundation promotes selfless service, compassion, educational
-                support and empowerment through love, sacrifice and meaningful action.
-              </p>
-              <a class="btn" href="#outreach">See our first outreach</a>
-              <a class="btn o" href="#involve">Get involved</a>
+            <div class="hero-grid">
+              <div class="hero-left">
+                <span class="badge"><span class="dot" aria-hidden="true"></span>First outreach: 4 December 2026</span>
+                <h1>
+                  <span class="hl l1">Creating</span>
+                  <span class="hl l2">Hope Through</span>
+                  <span class="hl l3">Leadership</span>
+                </h1>
+                <div class="circles" aria-hidden="true">
+                  <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>
+                  <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+                  <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg></span>
+                </div>
+                <p>Promoting selfless service, compassion and educational support through love and meaningful action.</p>
+                <div class="hero-cta">
+                  <a class="donate" href="#involve">Get Involved <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                  <a class="ghost" href="#about">Learn More</a>
+                </div>
+              </div>
+              <figure class="hero-photo">
+                <img src="images/hero-portrait.jpg" alt="Smiling children gathered together outdoors" width="1030" height="1174">
+                <div class="stat-card">
+                  <b>1</b>
+                  <span class="lbl">Outreach completed</span>
+                  <span class="tags"><span>Education</span><span>Humanitarian aid</span></span>
+                </div>
+              </figure>
+              <div class="hero-right">
+                <h2>Giving that begins with a need</h2>
+                <p>Every gift, however modest, says that every child deserves support.</p>
+                <figure class="pic side-photo">
+                  <img src="images/hero-side.jpg" alt="Joyful children reaching toward the camera" width="560" height="667">
+                </figure>
+              </div>
             </div>
-            <figure class="pic">
-              <img src="images/hero-children.jpg" alt="Smiling children gathered together outdoors" width="900" height="675" loading="lazy">
-            </figure>
           </div>
         </div>
 

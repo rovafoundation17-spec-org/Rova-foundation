@@ -6,6 +6,7 @@
  * 2. showView()    shows the page named in the URL hash (#home, #about, #work,
  *                  #outreach, #involve) and hides the others.
  * 3. setFavicon()  uses the logo as the browser-tab icon.
+ * 5. initMenu()  opens and closes the phone menu.
  * 4. initCarousels()  makes the blog carousel work: arrow buttons, dots, snap scrolling.
  */
 (function () {
@@ -38,6 +39,7 @@
     });
 
     document.title = 'ROVA Foundation – ' + document.getElementById(id).dataset.title;
+    closeMenu();
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event('resize'));   // lets carousels re-measure after a page becomes visible
   }
@@ -49,6 +51,23 @@
     link.rel = 'icon';
     link.href = logo.src;
     document.head.appendChild(link);
+  }
+
+  function closeMenu() {
+    var bar = document.querySelector('.navbar');
+    var btn = document.querySelector('.menu-btn');
+    if (bar) { bar.classList.remove('open'); }
+    if (btn) { btn.setAttribute('aria-expanded', 'false'); }
+  }
+
+  function initMenu() {
+    var bar = document.querySelector('.navbar');
+    var btn = document.querySelector('.menu-btn');
+    if (!bar || !btn) { return; }
+    btn.addEventListener('click', function () {
+      var open = bar.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   }
 
   function initCarousels() {
@@ -97,6 +116,7 @@
     showView();
     setFavicon();
     initCarousels();
+    initMenu();
   });
   window.addEventListener('hashchange', showView);
 })();
