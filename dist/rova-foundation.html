@@ -127,8 +127,6 @@ a { color: inherit; }
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-.hero .eyebrow,
-.closing .eyebrow { color: var(--gold-soft); }
 .lead {                            /* large introductory sentence */
   font-size: clamp(1.25rem, 2.2vw, 1.6rem);
   font-weight: 500;
@@ -470,13 +468,13 @@ section {
 .cols > .head h2 { margin: 0; }
 
 /* Bordered cell grids: a 1px gap over a line-coloured background draws the borders */
-.three, .items, .values, .stats {
+.three, .items, .values {
   display: grid;
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
 }
-.three > div, .items > div, .values > div, .stats > div {
+.three > div, .items > div, .values > div {
   background: var(--cell, var(--bg));
 }
 .three { grid-template-columns: repeat(3, 1fr); margin: 40px 0 0; }
@@ -497,26 +495,6 @@ section {
 .values > div {
   padding: 22px 18px;
   font: 700 .95rem/1.3 Montserrat, system-ui, sans-serif;
-}
-.stats {                           /* big-number figures */
-  grid-template-columns: repeat(3, 1fr);
-  margin: 48px 0 32px;
-}
-.stats > div {
-  padding: clamp(36px, 5vw, 64px) 24px;
-  text-align: center;
-}
-.stats b {
-  display: block;
-  font: 800 clamp(3.4rem, 9vw, 7rem)/1 Montserrat, system-ui, sans-serif;
-  letter-spacing: -.03em;
-  color: var(--navy);
-}
-.stats span {
-  display: block;
-  max-width: 24ch;
-  margin: 14px auto 0;
-  color: var(--muted);
 }
 .gal {                             /* photo gallery grid */
   display: grid;
@@ -1041,29 +1019,6 @@ dd {
 
 
 /* 10. CLOSING BANDS AND CALL TO ACTION ---------------------------------------------------- */
-.closing {                         /* vision and legacy band */
-  background: var(--green);
-  color: var(--on-green);
-  border-top: 0;
-}
-.closing .vision {
-  max-width: 60ch;
-  margin: 0 0 clamp(32px, 5vw, 56px);
-  font-size: 1.15rem;
-  opacity: .92;
-}
-.closing blockquote {
-  margin: 0;
-  padding-left: clamp(20px, 3vw, 36px);
-  border-left: 6px solid var(--gold-soft);
-  max-width: 26ch;
-  font: 600 clamp(1.5rem, 3.4vw, 2.5rem)/1.25 Montserrat, system-ui, sans-serif;
-}
-.closing p:not(.vision) {
-  margin-top: 32px;
-  color: var(--gold-soft);
-  font-weight: 600;
-}
 .connect {                         /* shown above the footer on every page */
   padding: 0;
   border-top: 0;
@@ -1308,7 +1263,6 @@ dd {
   .cols,
   .three,
   .items,
-  .stats,
   dl div {
     grid-template-columns: 1fr;
   }
@@ -1524,29 +1478,6 @@ dd {
           </div>
         </section>
 
-        <!-- SECTION 06: Impact in numbers -->
-        <section>
-          <div class="wrap">
-            <span class="eyebrow">Impact</span>
-            <h2>Impact in numbers</h2>
-            <div class="stats">
-              <div>
-                <b>1</b>
-                <span>Outreach completed</span>
-              </div>
-              <div>
-                <b>1</b>
-                <span>School supported: L.A. Primary School, Erijiyan-Ekiti</span>
-              </div>
-              <div>
-                <b>2</b>
-                <span>Kinds of items given: exercise books and socks</span>
-              </div>
-            </div>
-            <p>We are only at the beginning. More figures will appear here as the Foundation grows its work.</p>
-          </div>
-        </section>
-
         <!-- SECTION: From the blog (carousel; script in js/main.js) -->
         <section class="alt">
           <div class="wrap blog-head">
@@ -1605,17 +1536,6 @@ dd {
           <div class="car-dots"></div>
           <div class="wrap">
             <a class="btn more" href="#blog">Read all stories</a>
-          </div>
-        </section>
-
-        <!-- SECTION 07: Our vision and legacy -->
-        <section class="closing">
-          <div class="wrap">
-            <span class="eyebrow">Vision</span>
-            <h2>Our vision and legacy</h2>
-            <p class="vision">The ROVA Foundation is envisioned as an enduring legacy of love, compassion and service. It aspires to expand its humanitarian reach, touch more lives, support the needy, promote educational advancement and contribute meaningfully to building a more inclusive, empowered and prosperous society.</p>
-            <blockquote>The greatest legacy is not simply what one accumulates, but what one gives, the lives one transforms and the positive impact one leaves behind.</blockquote>
-            <p>ROVA Foundation: touching lives, restoring hope and building a legacy of love and service to humanity.</p>
           </div>
         </section>
 
