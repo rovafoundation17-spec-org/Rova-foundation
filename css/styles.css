@@ -943,6 +943,93 @@ dd {
 }
 
 
+/* 9g. FAQ (every page, above the call to action) --------------------------------
+   Measured at 100% zoom: container 1120px, text column about 425px, accordion about 695px,
+   cards about 82px tall with 26px between, 12px corners, 36px round toggle button. */
+.faq {
+  padding: clamp(64px, 8vw, 110px) 0;
+  border-top: 0;
+  background: var(--paper);        /* white */
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.faq .wrap {
+  width: min(1120px, calc(100% - 2 * clamp(20px, 7.4vw, 120px)));
+  max-width: none;
+  padding: 0;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 425fr 695fr;
+  align-items: start;
+}
+.faq-intro h2 {
+  margin: 18px 0 0;
+  font: 400 clamp(32px, 3.4vw, 46px)/.96 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.03em;
+}
+.faq-intro p {
+  max-width: 290px;
+  margin: 22px 0 0;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.faq-list { display: grid; gap: 26px; }
+.faq-list details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 24px;
+  list-style: none;
+  cursor: pointer;
+  font: 500 clamp(18px, 1.7vw, 23px)/1.2 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list details[open] summary { padding-bottom: 0; }
+.faq-list details p {
+  max-width: 520px;
+  margin: 12px 24px 24px;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--muted);
+  animation: faq-in .3s ease-out;
+}
+.faq-icon {                        /* round button: plus when closed, minus when open */
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  background: var(--paper);
+}
+.faq-icon::after { transform: rotate(90deg); }
+.faq-list details[open] .faq-icon::after { display: none; }
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list details p { animation: none; }
+}
+
+
 /* 10. CLOSING BANDS AND CALL TO ACTION ---------------------------------------------------- */
 .closing {                         /* vision and legacy band */
   background: var(--green);
@@ -1227,6 +1314,9 @@ dd {
   .about-photo { aspect-ratio: 4 / 3; }
   .story-grid { grid-template-columns: 1fr; row-gap: 32px; }
   .story-photo, .story-text { grid-column: 1; }
+  .faq-grid { grid-template-columns: 1fr; row-gap: 32px; }
+  .faq-list { gap: 16px; }
+  .faq-list details p { font-size: 18px; }
   .mission-head, .mission-grid { grid-template-columns: 1fr; row-gap: 28px; }
   .mission-head p { margin-left: 0; }
   .mission-photo { aspect-ratio: 4 / 3; }
