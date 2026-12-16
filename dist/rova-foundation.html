@@ -721,9 +721,9 @@ dd {
 
 
 /* 9d. ABOUT US (home page) ---------------------------------------------------
-   Measured from a zoomed-out screenshot of the reference. If the zoom was 80%, the
-   container is 1120px, the photos 359 x 456px, the text column 339px and the gaps
-   24px and 40px. The zoom level is unconfirmed, so treat these as estimates. */
+   Proportions estimated from a zoomed-out screenshot of the reference (container
+   about 1120px, photos about 0.79 wide to tall). The three columns are equal and the
+   gaps between them are equal (32px), as requested. */
 .about {
   padding: clamp(64px, 8vw, 110px) 0 clamp(72px, 9vw, 120px);
   border-top: 0;
@@ -747,15 +747,13 @@ dd {
   font: 400 clamp(36px, 3.9vw, 56px)/1 "Space Grotesk", system-ui, sans-serif;
   letter-spacing: -.03em;
 }
-.about-grid {                      /* photo | text | photo, with the reference's uneven gaps */
+.about-grid {                      /* photo | text | photo: three equal columns, equal gaps */
   display: grid;
-  grid-template-columns: 359fr 24px 339fr 40px 359fr;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 32px;
   align-items: start;
   margin-top: clamp(40px, 5vw, 65px);
 }
-.about-grid > :nth-child(1) { grid-column: 1; }
-.about-grid > :nth-child(2) { grid-column: 3; }
-.about-grid > :nth-child(3) { grid-column: 5; }
 .about-photo {
   position: relative;
   margin: 0;
