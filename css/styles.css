@@ -734,7 +734,7 @@ dd {
 .about-head h2 {
   max-width: 9.5em;
   margin: 14px 0 0;
-  font: 400 clamp(36px, 3.9vw, 56px)/1 "Space Grotesk", system-ui, sans-serif;
+  font: 400 clamp(36px, 3.9vw, 56px)/.94 "Space Grotesk", system-ui, sans-serif;
   letter-spacing: -.03em;
 }
 .about-grid {                      /* photo | text | photo: three equal columns, equal gaps */
@@ -788,6 +788,93 @@ dd {
   color: var(--muted);
 }
 .about-text .donate { margin-top: 23px; }
+
+
+/* 9e. MISSION AND VISION (home page) -------------------------------------------
+   Estimated from a zoomed-out screenshot of the reference. Assuming 67% zoom and the same
+   1120px container as the About section: cards column about 486px, photo about 574px,
+   gap about 60px, cards about 133px tall with 18px between. The zoom is unconfirmed. */
+.mission {
+  padding: clamp(64px, 8vw, 110px) 0 clamp(72px, 9vw, 120px);
+  border-top: 0;
+  background: var(--green);
+  color: var(--on-green);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.mission .wrap {
+  width: min(1120px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
+  max-width: none;
+  padding: 0;
+}
+.mission-head {                    /* heading block on the left, text on the right, bottoms aligned */
+  display: grid;
+  grid-template-columns: 486fr 574fr;
+  column-gap: 60px;
+  align-items: end;
+}
+.mission-head h2 {
+  margin: 16px 0 0;
+  font: 400 clamp(36px, 3.9vw, 56px)/.94 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.03em;
+}
+.mission-head p {
+  max-width: 487px;
+  margin: 0 0 0 51px;
+  font-size: 17px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--on-green) 70%, transparent);
+}
+.mission-grid {
+  display: grid;
+  grid-template-columns: 486fr 574fr;
+  column-gap: 60px;
+  margin-top: clamp(40px, 5vw, 67px);
+}
+.mission-cards {
+  display: grid;
+  gap: 18px;
+}
+.mcard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 133px;
+  padding: 26px 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .06);
+}
+.mcard h3 {
+  margin: 0 0 8px;
+  font: 500 21px/1.2 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+.mcard p {
+  max-width: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--on-green) 62%, transparent);
+}
+.mission-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.mission-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mission-photo::after {            /* green tint like the reference's colour grading */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(20, 56, 43, .12), rgba(20, 56, 43, .45));
+  mix-blend-mode: multiply;
+}
 
 
 /* 10. CLOSING BANDS ---------------------------------------------------- */
@@ -1011,6 +1098,9 @@ dd {
   .about-grid { grid-template-columns: 1fr; gap: 24px; }
   .about-grid > :nth-child(n) { grid-column: 1; }
   .about-photo { aspect-ratio: 4 / 3; }
+  .mission-head, .mission-grid { grid-template-columns: 1fr; row-gap: 28px; }
+  .mission-head p { margin-left: 0; }
+  .mission-photo { aspect-ratio: 4 / 3; }
   .cols > h2,
   .cols > .head { position: static; }
   dl div { gap: 8px; }
