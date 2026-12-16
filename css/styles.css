@@ -69,7 +69,7 @@ html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font: 17px/1.65 "Instrument Sans", system-ui, sans-serif;
 }
@@ -237,9 +237,9 @@ section {
   padding: var(--space-section) 0;
   border-top: 1px solid var(--line);
 }
-.alt {
-  background: var(--surface);
-  --cell: var(--surface);          /* background for bordered cells inside */
+.alt {                             /* same white as every other light section; hairlines separate them */
+  background: var(--paper);
+  --cell: var(--paper);            /* background for bordered cells inside */
 }
 
 
@@ -726,7 +726,7 @@ dd {
 .about {
   padding: clamp(64px, 8vw, 110px) 0 clamp(72px, 9vw, 120px);
   border-top: 0;
-  background: var(--bg);
+  background: var(--paper);
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
 .about .wrap {
