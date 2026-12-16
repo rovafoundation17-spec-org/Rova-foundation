@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=15">
+    <link rel="stylesheet" href="css/styles.css?v=16">
   </head>
   <body>
     <!-- SITE HEADER: light floating navigation bar on the dark green page background -->
@@ -139,25 +139,19 @@
           </div>
         </section>
 
-        <!-- SECTION 04: Our founders -->
-        <section>
-          <div class="wrap cols">
-            <div class="head">
-              <span class="eyebrow">Founders</span>
-              <h2>Our founders</h2>
-            </div>
-            <div>
-              <p class="lead">Chief and Mrs. R. O. Ajayi: distinguished personalities whose lives exemplify service to humanity.</p>
-              <p>Chief R. O. Ajayi was born 80 years ago in Erijiyan-Ekiti, within Ekiti West Local Government Area of Ekiti State, the community his wife, Mrs. Ajayi, also calls home. He began his educational journey at L.A. Anglican Primary School, Erijiyan-Ekiti.</p>
-              <p>Over the years, the couple have demonstrated exemplary leadership through love, discipline, purposeful living and unwavering commitment to God’s work.</p>
-              <div class="values">
-                <div>Humility</div>
-                <div>Integrity</div>
-                <div>Godliness</div>
-                <div>Honesty</div>
-                <div>Selfless service</div>
-              </div>
-              <a class="btn more" href="#about">Read the citation</a>
+        <!-- SECTION 04: Our founders: photo slideshow on the left (changes every 5 seconds, see js/main.js), text on the right -->
+        <section class="story">
+          <div class="wrap story-grid">
+            <figure class="story-photo">
+                <img class="slide on" src="images/founders-1.jpg" alt="The founders holding ROVA exercise books" width="896" height="840">
+                <img class="slide" src="images/founders-2.jpg" alt="Founder portrait in gold traditional attire" width="720" height="675" aria-hidden="true" loading="lazy">
+                <img class="slide" src="images/founders-3.jpg" alt="Founder portrait in orange traditional attire" width="720" height="675" aria-hidden="true" loading="lazy">
+            </figure>
+            <div class="story-text">
+              <span class="badge"><span class="dot" aria-hidden="true"></span>Our Founders</span>
+              <h2>The Hearts<br>Behind ROVA</h2>
+              <p>Distinguished personalities whose lives exemplify humility, integrity, godliness, honesty and selfless service to humanity.</p>
+              <a class="donate" href="#about">Read Their Story <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             </div>
           </div>
         </section>
@@ -320,12 +314,29 @@
           </div>
         </div>
 
-        <!-- SECTION: Photo pair -->
-        <section>
-          <div class="wrap cols">
-            <figure class="pic">
-              <img src="images/about-reaching-hands.jpg" alt="Two hands reaching toward each other" width="720" height="900" loading="lazy">
+        <!-- SECTION: Our founders (same block as on the home page): photo slideshow on the left (changes every 5 seconds, see js/main.js), text on the right -->
+        <section class="story">
+          <div class="wrap story-grid">
+            <figure class="story-photo">
+                <img class="slide on" src="images/founders-1.jpg" alt="The founders holding ROVA exercise books" width="896" height="840">
+                <img class="slide" src="images/founders-2.jpg" alt="Founder portrait in gold traditional attire" width="720" height="675" aria-hidden="true" loading="lazy">
+                <img class="slide" src="images/founders-3.jpg" alt="Founder portrait in orange traditional attire" width="720" height="675" aria-hidden="true" loading="lazy">
             </figure>
+            <div class="story-text">
+              <span class="badge"><span class="dot" aria-hidden="true"></span>Our Founders</span>
+              <h2>The Hearts<br>Behind ROVA</h2>
+              <p>Distinguished personalities whose lives exemplify humility, integrity, godliness, honesty and selfless service to humanity.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: The citation -->
+        <section class="alt">
+          <div class="wrap cols">
+            <div class="head">
+              <span class="eyebrow">The citation</span>
+              <h2>A life of service</h2>
+            </div>
             <div>
               <p class="lead">
                 Distinguished personalities whose lives exemplify humility, integrity, godliness, honesty
@@ -348,6 +359,13 @@
                 Olu Victoria Ajayi Foundation (ROVA), governed by a board of reputable and distinguished
                 individuals.
               </p>
+              <div class="values">
+                <div>Humility</div>
+                <div>Integrity</div>
+                <div>Godliness</div>
+                <div>Honesty</div>
+                <div>Selfless service</div>
+              </div>
             </div>
           </div>
         </section>

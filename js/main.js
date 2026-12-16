@@ -7,6 +7,7 @@
  *                  #outreach, #involve) and hides the others.
  * 3. setFavicon()  uses the logo as the browser-tab icon.
  * 5. initMenu()  opens and closes the phone menu.
+ * 6. initSlideshows()  fades the founders photos every 5 seconds.
  * 4. initCarousels()  makes the blog carousel work: arrow buttons, dots, snap scrolling.
  */
 (function () {
@@ -70,6 +71,29 @@
     });
   }
 
+  function initSlideshows() {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    [].forEach.call(document.querySelectorAll('.story-photo'), function (box) {
+      var slides = [].slice.call(box.querySelectorAll('.slide'));
+      var index = 0;
+      var paused = false;
+      if (slides.length < 2 || reduce) { return; }
+
+      box.addEventListener('mouseenter', function () { paused = true; });
+      box.addEventListener('mouseleave', function () { paused = false; });
+
+      setInterval(function () {
+        // skip while the pointer is on the photo, the tab is hidden, or this page is not showing
+        if (paused || document.hidden || !box.offsetParent) { return; }
+        slides[index].classList.remove('on');
+        slides[index].setAttribute('aria-hidden', 'true');
+        index = (index + 1) % slides.length;
+        slides[index].classList.add('on');
+        slides[index].removeAttribute('aria-hidden');
+      }, 5000);
+    });
+  }
+
   function initCarousels() {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     [].forEach.call(document.querySelectorAll('.carousel'), function (track) {
@@ -117,6 +141,7 @@
     setFavicon();
     initCarousels();
     initMenu();
+    initSlideshows();
   });
   window.addEventListener('hashchange', showView);
 })();
