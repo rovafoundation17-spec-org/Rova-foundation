@@ -21,6 +21,7 @@
 :root {
   --navy: #0B2A4A;        /* logo wordmark colour */
   --bg: #F6F8F3;          /* page background */
+  --paper: #FFFFFF;       /* pure white, used by the founders section */
   --surface: #E6EEE5;     /* alternate section background */
   --ink: #17231D;         /* main text */
   --muted: #4B5A52;       /* secondary text */
@@ -45,6 +46,7 @@
   :root:not([data-theme="light"]) {
     --navy: #E9EFE9;
     --bg: #0F1A15;
+    --paper: #0F1A15;
     --surface: #16251E;
     --ink: #E9EFE9;
     --muted: #A5B5AB;
@@ -59,6 +61,7 @@
 :root[data-theme="dark"] {
   --navy: #E9EFE9;
   --bg: #0F1A15;
+  --paper: #0F1A15;
   --surface: #16251E;
   --ink: #E9EFE9;
   --muted: #A5B5AB;
@@ -899,7 +902,7 @@ dd {
 .story {
   padding: clamp(64px, 8vw, 110px) 0;
   border-top: 0;
-  background: var(--bg);
+  background: var(--paper);        /* white */
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
 .story .wrap {
