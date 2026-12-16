@@ -710,6 +710,88 @@ dd {
 }
 
 
+/* 9d. ABOUT US (home page) ---------------------------------------------------
+   Measured from a zoomed-out screenshot of the reference. If the zoom was 80%, the
+   container is 1120px, the photos 359 x 456px, the text column 339px and the gaps
+   24px and 40px. The zoom level is unconfirmed, so treat these as estimates. */
+.about {
+  padding: clamp(64px, 8vw, 110px) 0 clamp(72px, 9vw, 120px);
+  border-top: 0;
+  background: var(--bg);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.about .wrap {
+  width: min(1120px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
+  max-width: none;
+  padding: 0;
+}
+.about-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.about-head h2 {
+  max-width: 9.5em;
+  margin: 14px 0 0;
+  font: 400 clamp(36px, 3.9vw, 56px)/1 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.03em;
+}
+.about-grid {                      /* photo | text | photo, with the reference's uneven gaps */
+  display: grid;
+  grid-template-columns: 359fr 24px 339fr 40px 359fr;
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 65px);
+}
+.about-grid > :nth-child(1) { grid-column: 1; }
+.about-grid > :nth-child(2) { grid-column: 3; }
+.about-grid > :nth-child(3) { grid-column: 5; }
+.about-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 287 / 365;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-photo::after {              /* soft green tint, like the colour grading in the reference */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 56, 43, .28);
+  mix-blend-mode: multiply;
+}
+.about-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.about-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 35px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+}
+.about-mark img { display: block; }
+.about-text p {
+  max-width: none;
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.about-text .donate { margin-top: 23px; }
+
+
 /* 10. CLOSING BANDS ---------------------------------------------------- */
 .closing {                         /* vision and legacy band */
   background: var(--green);
@@ -928,6 +1010,9 @@ dd {
   .navbar.open .nav-panel { display: flex; }
   nav { flex-direction: column; align-items: flex-start; gap: 14px; }
   .donate { justify-content: space-between; }
+  .about-grid { grid-template-columns: 1fr; gap: 24px; }
+  .about-grid > :nth-child(n) { grid-column: 1; }
+  .about-photo { aspect-ratio: 4 / 3; }
   .cols > h2,
   .cols > .head { position: static; }
   dl div { gap: 8px; }
