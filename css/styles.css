@@ -989,11 +989,11 @@ dd {
   height: 100%;
   object-fit: cover;
 }
-.connect-photo::after {            /* dark green wash so the text stays readable */
+.connect-photo::after {            /* light green wash (about 28% at the top, 48% at the bottom) */
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(color-mix(in srgb, var(--green) 52%, transparent), color-mix(in srgb, var(--green) 74%, transparent));
+  background: linear-gradient(color-mix(in srgb, var(--green) 28%, transparent), color-mix(in srgb, var(--green) 48%, transparent));
 }
 .connect-body {
   position: relative;
@@ -1002,6 +1002,7 @@ dd {
   flex-direction: column;
   align-items: center;
 }
+.connect-body { text-shadow: 0 1px 14px rgba(0, 0, 0, .35); }   /* keeps the text readable on the lighter photo */
 .connect-body h2 {
   max-width: 10em;
   margin: 18px 0 0;
