@@ -874,6 +874,19 @@ dd {
 }
 
 
+/* Founders and FAQ sections: always white with dark text, even when the visitor's device is
+   in dark mode (the rest of the site follows the visitor's light or dark setting). */
+.story,
+.faq {
+  --paper: #FFFFFF;
+  --ink: #17231D;
+  --muted: #4B5A52;
+  --line: #C5D3C8;
+  --surface: #E6EEE5;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
 /* 9f. FOUNDERS STORY (home page and About page) -------------------------------
    Measured at 100% zoom: photo 448 x 420px with about 14px corners, text block about
    135px to the right of it, heading about 46px, paragraph about 20px and 390px wide. */
