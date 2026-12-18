@@ -160,7 +160,7 @@
       button.disabled = true;
       button.firstChild.textContent = 'Sending... ';
 
-      fetch('submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      fetch('js/submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (response) { return response.json(); })
         .then(function (result) {
           if (result.ok) {

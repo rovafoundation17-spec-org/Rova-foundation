@@ -1267,6 +1267,27 @@ button.donate:disabled {
   line-height: 1.2;
   color: rgba(255, 255, 255, .78);
 }
+.connect-actions {                 /* Donate and Volunteer buttons */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  text-shadow: none;
+}
+.connect-actions .ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font: 500 20px/1 "Space Grotesk", system-ui, sans-serif;
+  text-decoration: none;
+}
+.connect-actions .ghost:hover { background: rgba(255, 255, 255, .22); }
 .strip {                           /* gold strip of links that scrolls sideways, about 71px tall */
   overflow: hidden;
   background: var(--gold-soft);

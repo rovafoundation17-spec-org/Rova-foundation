@@ -24,9 +24,9 @@ No frameworks and no build tools are needed to edit it.
 ## Donate page and submit.php
 
 The Donate page has the bank details (edit them in index.html, search "panel-ng") and a form. The form is
-handled by submit.php, which emails the details and the receipt to the addresses listed at the top of that file.
-It needs PHP on the host, and `upload_max_filesize` and `post_max_size` of at least 6M. submit.php must be
-uploaded with the other site files (see .github/workflows/deploy.yml).
+handled by js/submit.php, which emails the details and the receipt to the addresses listed at the top of that file.
+It needs PHP on the host, and `upload_max_filesize` and `post_max_size` of at least 6M. It lives in the js folder
+so the existing deploy (.github/workflows/deploy.yml) uploads it with the other site files.
 
 ## Notes
 

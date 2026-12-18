@@ -1277,6 +1277,27 @@ button.donate:disabled {
   line-height: 1.2;
   color: rgba(255, 255, 255, .78);
 }
+.connect-actions {                 /* Donate and Volunteer buttons */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  text-shadow: none;
+}
+.connect-actions .ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font: 500 20px/1 "Space Grotesk", system-ui, sans-serif;
+  text-decoration: none;
+}
+.connect-actions .ghost:hover { background: rgba(255, 255, 255, .22); }
 .strip {                           /* gold strip of links that scrolls sideways, about 71px tall */
   overflow: hidden;
   background: var(--gold-soft);
@@ -2108,13 +2129,13 @@ button.donate:disabled {
           </div>
         </section>
 
-        <!-- SECTION: Step 2, tell us about your gift (sent by submit.php) -->
+        <!-- SECTION: Step 2, tell us about your gift (sent by js/submit.php) -->
         <section class="donate-sec">
           <div class="wrap">
             <span class="badge"><span class="dot" aria-hidden="true"></span>Step 2</span>
             <h2>Tell us about your gift</h2>
             <p class="donate-lead">After you have given, fill in this form and attach your receipt so we can confirm your gift and thank you.</p>
-            <form id="donation-form" class="dform" method="post" action="submit.php" enctype="multipart/form-data">
+            <form id="donation-form" class="dform" method="post" action="js/submit.php" enctype="multipart/form-data">
                 <div class="field">
                   <label for="d-name">Full name</label>
                   <input id="d-name" name="name" type="text" required maxlength="120" autocomplete="name">
@@ -2309,6 +2330,10 @@ button.donate:disabled {
           <span class="badge"><span class="dot" aria-hidden="true"></span>Get Involved</span>
           <h2 id="connect-title">Stay Connected With ROVA’s Mission</h2>
           <p>Follow our outreach, read our stories and find out how you can help the next community.</p>
+          <div class="connect-actions">
+            <a class="donate" href="#donate">Donate <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="ghost" href="#involve">Volunteer</a>
+          </div>
         </div>
       </div>
       <div class="strip">
@@ -2579,7 +2604,7 @@ button.donate:disabled {
       button.disabled = true;
       button.firstChild.textContent = 'Sending... ';
 
-      fetch('submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      fetch('js/submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (response) { return response.json(); })
         .then(function (result) {
           if (result.ok) {

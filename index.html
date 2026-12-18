@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=24">
+    <link rel="stylesheet" href="css/styles.css?v=25">
   </head>
   <body>
     <!-- SITE HEADER: light floating navigation bar on the dark green page background -->
@@ -596,13 +596,13 @@
           </div>
         </section>
 
-        <!-- SECTION: Step 2, tell us about your gift (sent by submit.php) -->
+        <!-- SECTION: Step 2, tell us about your gift (sent by js/submit.php) -->
         <section class="donate-sec">
           <div class="wrap">
             <span class="badge"><span class="dot" aria-hidden="true"></span>Step 2</span>
             <h2>Tell us about your gift</h2>
             <p class="donate-lead">After you have given, fill in this form and attach your receipt so we can confirm your gift and thank you.</p>
-            <form id="donation-form" class="dform" method="post" action="submit.php" enctype="multipart/form-data">
+            <form id="donation-form" class="dform" method="post" action="js/submit.php" enctype="multipart/form-data">
                 <div class="field">
                   <label for="d-name">Full name</label>
                   <input id="d-name" name="name" type="text" required maxlength="120" autocomplete="name">
@@ -797,6 +797,10 @@
           <span class="badge"><span class="dot" aria-hidden="true"></span>Get Involved</span>
           <h2 id="connect-title">Stay Connected With ROVA’s Mission</h2>
           <p>Follow our outreach, read our stories and find out how you can help the next community.</p>
+          <div class="connect-actions">
+            <a class="donate" href="#donate">Donate <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="ghost" href="#involve">Volunteer</a>
+          </div>
         </div>
       </div>
       <div class="strip">
