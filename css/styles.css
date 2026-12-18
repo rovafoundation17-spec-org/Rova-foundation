@@ -868,6 +868,7 @@ dd {
    in dark mode (the rest of the site follows the visitor's light or dark setting). */
 .story,
 .faq,
+.programs,
 .form-sec {
   --paper: #FFFFFF;
   --ink: #17231D;
@@ -1276,6 +1277,115 @@ button.donate:disabled {
 }
 
 
+/* 9i. OUTREACH AND PROGRAMS CAROUSEL (home page) ---------------------------------
+   Measured at 100% zoom: cards 872px wide with 24px between, 12px inside padding, photo 402 x 315px,
+   58px square arrow buttons in the gutters beside the active card, next card peeking in from the right. */
+.programs {
+  padding: clamp(64px, 8vw, 110px) 0 clamp(72px, 9vw, 120px);
+  border-top: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.programs .wrap {
+  width: min(1240px, calc(100% - 2 * clamp(20px, 7.4vw, 120px)));
+  max-width: none;
+  padding: 0;
+}
+.programs h2 {
+  margin: 16px 0 0;
+  font: 400 clamp(36px, 3.9vw, 56px)/.94 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.03em;
+}
+.prog-lead {
+  max-width: 610px;
+  margin: 30px 0 0;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--muted);
+}
+.prog {
+  --edge: max(clamp(20px, 7.4vw, 120px), calc((100vw - 1240px) / 2));   /* page margin */
+  --card: min(872px, calc(100vw - 2 * var(--edge) - 116px));              /* card width */
+  position: relative;
+  margin-top: clamp(32px, 4.6vw, 62px);
+}
+.prog-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 0 var(--edge) 0 calc(var(--edge) + 58px);
+  scroll-padding-left: calc(var(--edge) + 58px);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.prog-track::-webkit-scrollbar { display: none; }
+.prog-card {
+  flex: 0 0 var(--card);
+  display: grid;
+  grid-template-columns: 402px 1fr;
+  gap: 32px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--green);
+  color: #fff;
+  scroll-snap-align: start;
+}
+.prog-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 402 / 315;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.prog-body {
+  align-self: center;
+  padding-right: 40px;
+}
+.prog-meta {
+  max-width: none;
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, .6);
+}
+.prog-card h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font: 500 24px/1.2 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+.prog-desc {
+  max-width: none;
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, .66);
+}
+.prog-stat {
+  max-width: none;
+  margin: 0 0 14px;
+  font: 500 21px/1.2 "Space Grotesk", system-ui, sans-serif;
+}
+.prog-body .donate { margin-top: 8px; }
+.prog .car-btn {                   /* gold square arrows beside the active card */
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-top: -29px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  color: #17231D;
+  cursor: pointer;
+}
+.prog .car-btn.prev { left: var(--edge); }
+.prog .car-btn.next { left: calc(var(--edge) + 58px + var(--card)); }
+.prog .car-btn:hover:not(:disabled) { background: var(--gold-soft); filter: brightness(1.06); }
+.prog .car-btn:disabled { opacity: .35; }
+
+
 /* 10. CLOSING BANDS AND CALL TO ACTION ---------------------------------------------------- */
 .connect {                         /* shown above the footer on every page */
   padding: 0;
@@ -1571,6 +1681,10 @@ button.donate:disabled {
   .bank-row .k { flex-basis: 100%; }
   .dform { grid-template-columns: 1fr; }
   .choice-list.two { grid-template-columns: 1fr; }
+  .prog-track { padding: 0 20px; scroll-padding-left: 20px; }
+  .prog-card { flex-basis: 88vw; grid-template-columns: 1fr; gap: 20px; }
+  .prog-body { padding: 0 8px 12px; }
+  .prog .car-btn { display: none; }
   .mission-head, .mission-grid { grid-template-columns: 1fr; row-gap: 28px; }
   .mission-head p { margin-left: 0; }
   .mission-photo { aspect-ratio: 4 / 3; }

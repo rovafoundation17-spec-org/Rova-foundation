@@ -210,7 +210,7 @@
 
   function initCarousels() {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    [].forEach.call(document.querySelectorAll('.carousel'), function (track) {
+    [].forEach.call(document.querySelectorAll('.carousel, .prog-track'), function (track) {
       var section = track.parentNode;
       var cards = [].slice.call(track.children);
       var prev = section.querySelector('.car-btn[data-dir="-1"]');
@@ -233,7 +233,7 @@
         if (next) { next.disabled = atEnd; }
       }
 
-      cards.forEach(function (card, i) {
+      (dotsBox ? cards : []).forEach(function (card, i) {
         var dot = document.createElement('button');
         dot.type = 'button';
         dot.setAttribute('aria-label', 'Go to post ' + (i + 1));
