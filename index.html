@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=23">
+    <link rel="stylesheet" href="css/styles.css?v=24">
   </head>
   <body>
     <!-- SITE HEADER: light floating navigation bar on the dark green page background -->
@@ -28,7 +28,7 @@
               <a href="#blog">Blog</a>
               <a href="#involve">Contact</a>
             </nav>
-            <a class="donate" href="#involve">Donate Now <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="donate" href="#donate">Donate Now <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           </div>
         </div>
       </div>
@@ -254,7 +254,7 @@
             <div class="three">
               <div>
                 <h3>Donate</h3>
-                <p>Your gift supports learning materials and practical help for pupils and families. Donation details are coming soon.</p>
+                <p>Your gift supports learning materials and practical help for pupils and families. <a href="#donate">See how to give.</a></p>
               </div>
               <div>
                 <h3>Volunteer</h3>
@@ -563,6 +563,117 @@
         </section>
       </div>
 
+      <!-- PAGE: Donate  (#donate) -->
+      <div class="view" id="donate" data-title="Donate">
+        <!-- SECTION: Page heading -->
+        <div class="page-h">
+          <div class="wrap">
+            <h1>Donate</h1>
+            <p>Every gift, however modest, says that every child deserves support.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Step 1, make your gift (one tab for each account) -->
+        <section class="donate-sec">
+          <div class="wrap">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Step 1</span>
+            <h2>Make your gift</h2>
+            <p class="donate-lead">Choose the account for where you are giving from. Keep your transfer receipt, because you will upload it in step 2.</p>
+            <div class="tabs" role="tablist" aria-label="Where are you giving from?">
+              <button type="button" class="tab" role="tab" id="tab-ng" aria-selected="true" aria-controls="panel-ng">From Nigeria</button>
+              <button type="button" class="tab" role="tab" id="tab-intl" aria-selected="false" aria-controls="panel-intl">From abroad</button>
+            </div>
+            <div class="bank" id="panel-ng" role="tabpanel" aria-labelledby="tab-ng">
+              <div class="bank-row"><span class="k">Bank</span><span class="v">Zenith Bank</span></div>
+              <div class="bank-row"><span class="k">Account name</span><span class="v">Rufus Olusanya Ajayi</span></div>
+              <div class="bank-row"><span class="k">Account number</span><span class="v num">2330295057</span><button type="button" class="copy" data-copy="2330295057">Copy</button></div>
+              <div class="bank-row"><span class="k">Currency</span><span class="v">Nigerian naira (NGN)</span></div>
+            </div>
+            <div class="bank" id="panel-intl" role="tabpanel" aria-labelledby="tab-intl" hidden>
+              <p>Our account for gifts from outside Nigeria is being set up. Message us on WhatsApp and we will send you the transfer details.</p>
+              <a class="donate" href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Step 2, tell us about your gift (sent by submit.php) -->
+        <section class="donate-sec">
+          <div class="wrap">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Step 2</span>
+            <h2>Tell us about your gift</h2>
+            <p class="donate-lead">After you have given, fill in this form and attach your receipt so we can confirm your gift and thank you.</p>
+            <form id="donation-form" class="dform" method="post" action="submit.php" enctype="multipart/form-data">
+                <div class="field">
+                  <label for="d-name">Full name</label>
+                  <input id="d-name" name="name" type="text" required maxlength="120" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="d-email">Email address</label>
+                  <input id="d-email" name="email" type="email" required maxlength="160" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="d-phone">Phone or WhatsApp (optional)</label>
+                  <input id="d-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="d-country">Country</label>
+                  <input id="d-country" name="country" type="text" required maxlength="80" autocomplete="country-name">
+                </div>
+                <div class="field">
+                  <label for="d-amount">Amount given</label>
+                  <input id="d-amount" name="amount" type="number" required min="1" step="any" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="d-currency">Currency</label>
+                  <select id="d-currency" name="currency" required><option>NGN</option><option>GBP</option><option>USD</option><option>EUR</option><option>Other</option></select>
+                </div>
+                <div class="field">
+                  <label for="d-date">Date of transfer</label>
+                  <input id="d-date" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="d-account">Account you paid into</label>
+                  <select id="d-account" name="account" required><option>Nigeria account (Zenith Bank)</option><option>Foreign account</option></select>
+                </div>
+                <div class="field">
+                  <label for="d-bank">Bank or app you sent from (optional)</label>
+                  <input id="d-bank" name="from_bank" type="text" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="d-ref">Transaction reference (optional)</label>
+                  <input id="d-ref" name="reference" type="text" maxlength="80">
+                </div>
+                <div class="field full">
+                  <label for="d-message">Message (optional)</label>
+                  <textarea id="d-message" name="message" maxlength="1000" rows="4"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="d-receipt">Transaction receipt</label>
+                  <input id="d-receipt" name="receipt" type="file" required accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf">
+                  <span class="hint">A screenshot, photo or PDF of your transfer receipt. JPG, PNG or PDF, up to 5 MB.</span>
+                </div>
+              <div class="hp" aria-hidden="true">
+                <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <input type="hidden" name="elapsed" value="0">
+              <label class="check">
+                <input type="checkbox" name="consent" value="yes" required>
+                <span>I agree that ROVA Foundation may use these details to confirm and acknowledge my donation.</span>
+              </label>
+              <p id="donation-status" class="form-status" role="status" tabindex="-1" hidden></p>
+              <div class="form-actions">
+                <button type="submit" class="donate">Send my donation details <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+              </div>
+            </form>
+            <div id="donation-thanks" class="thanks" role="status" tabindex="-1" hidden>
+              <h3>Thank you</h3>
+              <p>We have received your details and will confirm your gift once the transfer is verified.</p>
+            </div>
+            <p class="privacy-note">We use these details only to confirm and thank you for your gift. Your receipt is sent to the Foundation by email. It is not published and not stored on this website.</p>
+          </div>
+        </section>
+      </div>
+
       <!-- PAGE: Get Involved  (#involve) -->
       <div class="view" id="involve" data-title="Get Involved">
         <!-- SECTION: Page heading -->
@@ -644,7 +755,7 @@
               <span>How can I support ROVA’s work?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <p>You can support our mission by volunteering, giving learning materials, recommending a school or community for an outreach, or partnering with us. Donation details are coming soon.</p>
+            <p>You can support our mission by donating through our Donate page, volunteering, giving learning materials, recommending a school or community for an outreach, or partnering with us.</p>
           </details>
           <details name="faq">
             <summary>
@@ -740,7 +851,7 @@
         <div>
           <p class="footer-title">Get involved</p>
           <ul>
-            <li><a href="#involve">Donate</a></li>
+            <li><a href="#donate">Donate</a></li>
             <li><a href="#involve">Volunteer</a></li>
             <li><a href="#involve">Partner with us</a></li>
           </ul>
@@ -776,7 +887,7 @@
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <ul>
-            <li><a href="#involve">Donate</a></li>
+            <li><a href="#donate">Donate</a></li>
             <li><a href="#involve">Volunteer</a></li>
             <li><a href="#involve">Partner with us</a></li>
           </ul>

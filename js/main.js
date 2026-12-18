@@ -7,6 +7,7 @@
  *                  #outreach, #involve) and hides the others.
  * 3. setFavicon()  uses the logo as the browser-tab icon.
  * 5. initMenu()  opens and closes the phone menu.
+ * 7. initDonate()  Donate page: account tabs, copy buttons and the donation details form.
  * 6. initSlideshows()  fades the founders photos every 5 seconds.
  * 4. initCarousels()  makes the blog carousel work: arrow buttons, dots, snap scrolling.
  */
@@ -94,6 +95,92 @@
     });
   }
 
+  function initDonate() {
+    var tabs = [].slice.call(document.querySelectorAll('.tab'));
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (other) {
+          var on = other === tab;
+          other.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+
+    [].forEach.call(document.querySelectorAll('[data-copy]'), function (button) {
+      button.addEventListener('click', function () {
+        var text = button.getAttribute('data-copy');
+        var label = button.textContent;
+        function done() {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = label; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var box = document.createElement('textarea');
+          box.value = text;
+          document.body.appendChild(box);
+          box.select();
+          document.execCommand('copy');
+          document.body.removeChild(box);
+          done();
+        }
+      });
+    });
+
+    var form = document.getElementById('donation-form');
+    if (!form) { return; }
+    var status = document.getElementById('donation-status');
+    var thanks = document.getElementById('donation-thanks');
+    var started = Date.now();
+    var MAX_BYTES = 5 * 1024 * 1024;
+    var TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
+    form.elements.date.max = new Date().toISOString().slice(0, 10);
+
+    function fail(message) {
+      status.textContent = message;
+      status.className = 'form-status err';
+      status.hidden = false;
+      status.focus();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.hidden = true;
+      var file = form.elements.receipt.files[0];
+      if (!file) { return fail('Please attach your transaction receipt.'); }
+      if (TYPES.indexOf(file.type) === -1) { return fail('The receipt must be a JPG, PNG or PDF file.'); }
+      if (file.size > MAX_BYTES) { return fail('The receipt file is too large. Please upload a smaller file (5 MB or less).'); }
+
+      var data = new FormData(form);
+      data.set('elapsed', String(Date.now() - started));
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.firstChild.textContent;
+      button.disabled = true;
+      button.firstChild.textContent = 'Sending... ';
+
+      fetch('submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (result.ok) {
+            form.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+          } else {
+            fail(result.message || 'Sorry, something went wrong. Please try again.');
+          }
+        })
+        .catch(function () {
+          fail('We could not send your details just now. Please try again, or message us on WhatsApp +44 7383 362268.');
+        })
+        .then(function () {
+          button.disabled = false;
+          button.firstChild.textContent = label;
+        });
+    });
+  }
+
   function initCarousels() {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     [].forEach.call(document.querySelectorAll('.carousel'), function (track) {
@@ -142,6 +229,7 @@
     initCarousels();
     initMenu();
     initSlideshows();
+    initDonate();
   });
   window.addEventListener('hashchange', showView);
 })();
