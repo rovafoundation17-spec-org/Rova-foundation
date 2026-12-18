@@ -3,11 +3,11 @@
  * ROVA Foundation: donation details form.
  *
  * Receives the form from the Donate page, checks it, and emails the details and the receipt to the
- * Foundation. Nothing is saved on the server. Change the two email addresses below if needed.
+ * Foundation. Nothing is saved on the server. Change the email addresses below if needed.
  */
 declare(strict_types=1);
 
-const TO_EMAIL      = 'admin@therovafoundation.org';   // where the donation details are sent
+const TO_EMAILS     = ['admin@therovafoundation.org', 'rovafoundation17@gmail.com'];   // every address here gets a copy
 const FROM_EMAIL    = 'noreply@therovafoundation.org'; // must be an address on this domain
 const MAX_BYTES     = 5 * 1024 * 1024;                 // receipt size limit: 5 MB
 const MAX_PER_HOUR  = 5;                               // submissions allowed per visitor per hour
@@ -199,7 +199,7 @@ $headers = implode("\r\n", [
 ]);
 $subject = '=?UTF-8?B?' . base64_encode('Donation details from ' . $name) . '?=';
 
-if (!@mail(TO_EMAIL, $subject, $body, $headers, '-f' . FROM_EMAIL)) {
+if (!@mail(implode(', ', TO_EMAILS), $subject, $body, $headers, '-f' . FROM_EMAIL)) {
     respond(false, 'We could not send your details just now. Please message us on WhatsApp ' . WHATSAPP . '.', 500);
 }
 
