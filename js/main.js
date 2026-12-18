@@ -7,6 +7,7 @@
  *                  #outreach, #involve) and hides the others.
  * 3. setFavicon()  uses the logo as the browser-tab icon.
  * 5. initMenu()  opens and closes the phone menu.
+ * 8. initVolunteer()  Volunteer page: emergency contact rules and the application form.
  * 7. initDonate()  Donate page: account tabs, copy buttons and the donation details form.
  * 6. initSlideshows()  fades the founders photos every 5 seconds.
  * 4. initCarousels()  makes the blog carousel work: arrow buttons, dots, snap scrolling.
@@ -95,6 +96,53 @@
     });
   }
 
+  // Sends a form to a PHP script with fetch and shows the thank-you message when it works.
+  // check(form) may return a problem message to show before anything is sent.
+  function wireForm(form, endpoint, check) {
+    var status = form.querySelector('.form-status');
+    var thanks = form.parentNode.querySelector('.thanks');
+    var started = Date.now();
+
+    function fail(message) {
+      status.textContent = message;
+      status.hidden = false;
+      status.focus();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.hidden = true;
+      var problem = check ? check(form) : '';
+      if (problem) { return fail(problem); }
+
+      var data = new FormData(form);
+      data.set('elapsed', String(Date.now() - started));
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.firstChild.textContent;
+      button.disabled = true;
+      button.firstChild.textContent = 'Sending... ';
+
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (result.ok) {
+            form.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+          } else {
+            fail(result.message || 'Sorry, something went wrong. Please try again.');
+          }
+        })
+        .catch(function () {
+          fail('We could not send this just now. Please try again, or message us on WhatsApp +234 803 207 8912 (Nigeria) or +44 7383 362268 (international).');
+        })
+        .then(function () {
+          button.disabled = false;
+          button.firstChild.textContent = label;
+        });
+    });
+  }
+
   function initDonate() {
     var tabs = [].slice.call(document.querySelectorAll('.tab'));
     tabs.forEach(function (tab) {
@@ -131,53 +179,32 @@
 
     var form = document.getElementById('donation-form');
     if (!form) { return; }
-    var status = document.getElementById('donation-status');
-    var thanks = document.getElementById('donation-thanks');
-    var started = Date.now();
-    var MAX_BYTES = 5 * 1024 * 1024;
-    var TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
     form.elements.date.max = new Date().toISOString().slice(0, 10);
-
-    function fail(message) {
-      status.textContent = message;
-      status.className = 'form-status err';
-      status.hidden = false;
-      status.focus();
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      status.hidden = true;
+    wireForm(form, 'js/submit.php', function () {
       var file = form.elements.receipt.files[0];
-      if (!file) { return fail('Please attach your transaction receipt.'); }
-      if (TYPES.indexOf(file.type) === -1) { return fail('The receipt must be a JPG, PNG or PDF file.'); }
-      if (file.size > MAX_BYTES) { return fail('The receipt file is too large. Please upload a smaller file (5 MB or less).'); }
+      if (!file) { return 'Please attach your transaction receipt.'; }
+      if (['image/jpeg', 'image/png', 'application/pdf'].indexOf(file.type) === -1) { return 'The receipt must be a JPG, PNG or PDF file.'; }
+      if (file.size > 5 * 1024 * 1024) { return 'The receipt file is too large. Please upload a smaller file (5 MB or less).'; }
+      return '';
+    });
+  }
 
-      var data = new FormData(form);
-      data.set('elapsed', String(Date.now() - started));
-      var button = form.querySelector('button[type="submit"]');
-      var label = button.firstChild.textContent;
-      button.disabled = true;
-      button.firstChild.textContent = 'Sending... ';
+  function initVolunteer() {
+    var form = document.getElementById('volunteer-form');
+    if (!form) { return; }
+    var roles = [].slice.call(form.querySelectorAll('input[name="roles[]"]'));
+    var emergency = [form.elements.emergency_name, form.elements.emergency_phone];
 
-      fetch('js/submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(function (response) { return response.json(); })
-        .then(function (result) {
-          if (result.ok) {
-            form.hidden = true;
-            thanks.hidden = false;
-            thanks.focus();
-          } else {
-            fail(result.message || 'Sorry, something went wrong. Please try again.');
-          }
-        })
-        .catch(function () {
-          fail('We could not send your details just now. Please try again, or message us on WhatsApp +44 7383 362268.');
-        })
-        .then(function () {
-          button.disabled = false;
-          button.firstChild.textContent = label;
-        });
+    // The emergency contact is only required when an on-site role is ticked.
+    function updateEmergency() {
+      var onSite = roles.some(function (box) { return box.checked && box.hasAttribute('data-onsite'); });
+      emergency.forEach(function (field) { field.required = onSite; });
+    }
+    roles.forEach(function (box) { box.addEventListener('change', updateEmergency); });
+    updateEmergency();
+
+    wireForm(form, 'js/volunteer.php', function () {
+      return roles.some(function (box) { return box.checked; }) ? '' : 'Please choose at least one way you would like to volunteer.';
     });
   }
 
@@ -230,6 +257,7 @@
     initMenu();
     initSlideshows();
     initDonate();
+    initVolunteer();
   });
   window.addEventListener('hashchange', showView);
 })();

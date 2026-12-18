@@ -28,6 +28,11 @@ handled by js/submit.php, which emails the details and the receipt to the addres
 It needs PHP on the host, and `upload_max_filesize` and `post_max_size` of at least 6M. It lives in the js folder
 so the existing deploy (.github/workflows/deploy.yml) uploads it with the other site files.
 
+## Volunteer page and js/volunteer.php
+
+The Volunteer page has the application form, handled by js/volunteer.php. Both forms share js/form-common.php,
+where the email addresses that receive them are set.
+
 ## Notes
 
 - The photos currently in the site are Unsplash stock images. Replace them with photos from the

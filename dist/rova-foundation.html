@@ -878,7 +878,7 @@ dd {
    in dark mode (the rest of the site follows the visitor's light or dark setting). */
 .story,
 .faq,
-.donate-sec {
+.form-sec {
   --paper: #FFFFFF;
   --ink: #17231D;
   --muted: #4B5A52;
@@ -1032,24 +1032,24 @@ dd {
 }
 
 
-/* 9h. DONATE PAGE ------------------------------------------------------------
+/* 9h. DONATE AND VOLUNTEER PAGES (forms) ------------------------------------------------------------
    Always white (see the note above 9f). Step 1 shows the bank details, step 2 is the form. */
 [hidden] { display: none !important; }
-.donate-sec {
+.form-sec {
   padding: clamp(56px, 7vw, 96px) 0;
   font-family: "Space Grotesk", system-ui, sans-serif;
 }
-.donate-sec .wrap {
+.form-sec .wrap {
   width: min(860px, calc(100% - 2 * clamp(20px, 7.4vw, 120px)));
   max-width: none;
   padding: 0;
 }
-.donate-sec h2 {
+.form-sec h2 {
   margin: 16px 0 0;
   font: 400 clamp(30px, 3.2vw, 44px)/.98 "Space Grotesk", system-ui, sans-serif;
   letter-spacing: -.03em;
 }
-.donate-lead {
+.form-lead {
   max-width: 560px;
   margin: 16px 0 28px;
   font-size: 19px;
@@ -1136,8 +1136,10 @@ dd {
 }
 .field.full,
 .check,
+.choices,
 .form-actions,
-.form-status { grid-column: 1 / -1; }
+.form-status,
+.form-note { grid-column: 1 / -1; }
 .field label {
   font: 500 16px/1.2 "Space Grotesk", system-ui, sans-serif;
 }
@@ -1206,6 +1208,64 @@ button.donate:disabled {
 .form-status.err {
   background: #FDECEB;
   color: #8A1F17;
+}
+.form-group {                      /* headings inside the volunteer form */
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font: 500 22px/1.2 "Space Grotesk", system-ui, sans-serif;
+}
+.dform > .form-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choices legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font: 500 16px/1.2 "Space Grotesk", system-ui, sans-serif;
+}
+.choice-list { display: grid; gap: 10px; }
+.choice-list.two { grid-template-columns: 1fr 1fr; }
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--green);
+}
+.choice:has(input:checked) {
+  border-color: var(--green);
+  background: #F2F8F4;
+}
+.form-note {
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.btn-row {                         /* buttons side by side */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
 }
 .thanks {
   padding: 28px;
@@ -1520,6 +1580,7 @@ button.donate:disabled {
   .bank-row { flex-wrap: wrap; gap: 6px 16px; }
   .bank-row .k { flex-basis: 100%; }
   .dform { grid-template-columns: 1fr; }
+  .choice-list.two { grid-template-columns: 1fr; }
   .mission-head, .mission-grid { grid-template-columns: 1fr; row-gap: 28px; }
   .mission-head p { margin-left: 0; }
   .mission-photo { aspect-ratio: 4 / 3; }
@@ -1791,7 +1852,7 @@ button.donate:disabled {
               </div>
               <div>
                 <h3>Volunteer</h3>
-                <p>Join our outreach visits to schools and communities.</p>
+                <p>Join our outreach visits to schools and communities. <a href="#volunteer">Apply to volunteer.</a></p>
               </div>
               <div>
                 <h3>Partner with us</h3>
@@ -2107,11 +2168,11 @@ button.donate:disabled {
         </div>
 
         <!-- SECTION: Step 1, make your gift (one tab for each account) -->
-        <section class="donate-sec">
+        <section class="form-sec">
           <div class="wrap">
             <span class="badge"><span class="dot" aria-hidden="true"></span>Step 1</span>
             <h2>Make your gift</h2>
-            <p class="donate-lead">Choose the account for where you are giving from. Keep your transfer receipt, because you will upload it in step 2.</p>
+            <p class="form-lead">Choose the account for where you are giving from. Keep your transfer receipt, because you will upload it in step 2.</p>
             <div class="tabs" role="tablist" aria-label="Where are you giving from?">
               <button type="button" class="tab" role="tab" id="tab-ng" aria-selected="true" aria-controls="panel-ng">From Nigeria</button>
               <button type="button" class="tab" role="tab" id="tab-intl" aria-selected="false" aria-controls="panel-intl">From abroad</button>
@@ -2130,11 +2191,11 @@ button.donate:disabled {
         </section>
 
         <!-- SECTION: Step 2, tell us about your gift (sent by js/submit.php) -->
-        <section class="donate-sec">
+        <section class="form-sec">
           <div class="wrap">
             <span class="badge"><span class="dot" aria-hidden="true"></span>Step 2</span>
             <h2>Tell us about your gift</h2>
-            <p class="donate-lead">After you have given, fill in this form and attach your receipt so we can confirm your gift and thank you.</p>
+            <p class="form-lead">After you have given, fill in this form and attach your receipt so we can confirm your gift and thank you.</p>
             <form id="donation-form" class="dform" method="post" action="js/submit.php" enctype="multipart/form-data">
                 <div class="field">
                   <label for="d-name">Full name</label>
@@ -2193,7 +2254,7 @@ button.donate:disabled {
                 <input type="checkbox" name="consent" value="yes" required>
                 <span>I agree that ROVA Foundation may use these details to confirm and acknowledge my donation.</span>
               </label>
-              <p id="donation-status" class="form-status" role="status" tabindex="-1" hidden></p>
+              <p id="donation-status" class="form-status err" role="status" tabindex="-1" hidden></p>
               <div class="form-actions">
                 <button type="submit" class="donate">Send my donation details <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
               </div>
@@ -2203,6 +2264,103 @@ button.donate:disabled {
               <p>We have received your details and will confirm your gift once the transfer is verified.</p>
             </div>
             <p class="privacy-note">We use these details only to confirm and thank you for your gift. Your receipt is sent to the Foundation by email. It is not published and not stored on this website.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- PAGE: Volunteer  (#volunteer) -->
+      <div class="view" id="volunteer" data-title="Volunteer">
+        <!-- SECTION: Page heading -->
+        <div class="page-h">
+          <div class="wrap">
+            <h1>Volunteer</h1>
+            <p>Join our outreaches and help us reach the next community.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Volunteer application form (sent by js/volunteer.php) -->
+        <section class="form-sec">
+          <div class="wrap">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Volunteer application</span>
+            <h2>Apply to volunteer</h2>
+            <p class="form-lead">Use this form to apply to volunteer for field outreaches, logistics, teaching and mentorship support, or administrative and community coordination.</p>
+            <p class="form-lead">Prefer to talk first? Message us on WhatsApp: <a href="https://wa.me/2348032078912" target="_blank" rel="noopener noreferrer">+234 803 207 8912</a> (Nigeria) or <a href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">+44 7383 362268</a> (international).</p>
+            <form id="volunteer-form" class="dform" method="post" action="js/volunteer.php">
+          <h3 class="form-group">Personal &amp; location details</h3>
+          <div class="field">
+            <label for="v-name">Full name</label>
+            <input id="v-name" name="name" type="text" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="v-email">Email address</label>
+            <input id="v-email" name="email" type="email" required maxlength="160" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="v-phone">Phone number / WhatsApp</label>
+            <input id="v-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="v-location">Current location (city / state / country)</label>
+            <input id="v-location" name="location" type="text" required maxlength="160" autocomplete="address-level2">
+          </div>
+          <h3 class="form-group">Availability &amp; roles</h3>
+          <fieldset class="choices">
+            <legend>How would you like to volunteer?</legend>
+            <div class="choice-list">
+              <label class="choice"><input type="checkbox" name="roles[]" value="On-the-Ground Outreach &amp; Event Support" data-onsite><span>On-the-Ground Outreach &amp; Event Support</span></label>
+              <label class="choice"><input type="checkbox" name="roles[]" value="Educational / Youth Mentorship" data-onsite><span>Educational / Youth Mentorship</span></label>
+              <label class="choice"><input type="checkbox" name="roles[]" value="Logistics, Packing &amp; Distribution" data-onsite><span>Logistics, Packing &amp; Distribution</span></label>
+              <label class="choice"><input type="checkbox" name="roles[]" value="Photography / Communications / Social Media"><span>Photography / Communications / Social Media</span></label>
+              <label class="choice"><input type="checkbox" name="roles[]" value="Administration / Fundraising Support"><span>Administration / Fundraising Support</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="choices">
+            <legend>When are you generally available to volunteer?</legend>
+            <div class="choice-list two">
+              <label class="choice"><input type="checkbox" name="availability[]" value="Weekdays"><span>Weekdays</span></label>
+              <label class="choice"><input type="checkbox" name="availability[]" value="Weekends"><span>Weekends</span></label>
+              <label class="choice"><input type="checkbox" name="availability[]" value="School Holidays / Special Outreach Dates"><span>School Holidays / Special Outreach Dates</span></label>
+              <label class="choice"><input type="checkbox" name="availability[]" value="Remote / Online Support"><span>Remote / Online Support</span></label>
+            </div>
+          </fieldset>
+          <h3 class="form-group">Motivation &amp; experience</h3>
+          <div class="field full">
+            <label for="v-why">What inspires you to volunteer with the ROVA Foundation?</label>
+            <textarea id="v-why" name="inspiration" required maxlength="1500" rows="4"></textarea>
+          </div>
+          <div class="field full">
+            <label for="v-skills">Do you have any relevant skills, teaching or community experience, or languages spoken? (optional)</label>
+            <textarea id="v-skills" name="experience" maxlength="1500" rows="4"></textarea>
+          </div>
+          <h3 class="form-group">Emergency contact</h3>
+          <div class="field">
+            <label for="v-em-name">Emergency contact name</label>
+            <input id="v-em-name" name="emergency_name" type="text" maxlength="120" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="v-em-phone">Emergency contact phone number</label>
+            <input id="v-em-phone" name="emergency_phone" type="tel" maxlength="40" autocomplete="off">
+          </div>
+          <p class="form-note">Required if you choose an on-site role: outreach, mentorship, or logistics.</p>
+          <h3 class="form-group">Confirmation</h3>
+          <label class="check">
+            <input type="checkbox" name="conduct" value="yes" required>
+            <span>I commit to upholding compassion, respect, integrity, and child/community safety while volunteering with the ROVA Foundation.</span>
+          </label>
+          <div class="hp" aria-hidden="true">
+            <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <input type="hidden" name="elapsed" value="0">
+          <p class="form-status err" role="status" tabindex="-1" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="donate">Send my application <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          </div>
+            </form>
+            <div class="thanks" role="status" tabindex="-1" hidden>
+              <h3>Thank you for applying</h3>
+              <p>We have received your application and will be in touch.</p>
+            </div>
+            <p class="privacy-note">We use these details only to contact you about volunteering. Your application is sent to the Foundation by email. It is not published and not stored on this website.</p>
           </div>
         </section>
       </div>
@@ -2242,7 +2400,7 @@ button.donate:disabled {
               </div>
               <div>
                 <dt>Volunteer your time</dt>
-                <dd>Join our outreach visits to schools and communities.</dd>
+                <dd>Join our outreach visits to schools and communities. <a href="#volunteer">Apply to volunteer.</a></dd>
               </div>
               <div>
                 <dt>Recommend a school or community</dt>
@@ -2265,9 +2423,13 @@ button.donate:disabled {
             <div>
               <p class="lead">Rufus Olu Victoria Ajayi Foundation (ROVA)</p>
               <p>Baba Akosile Ule Jesu House, Adebayo Street, opposite Orire Hospital junction, Ado-Ekiti, Ekiti State, Nigeria.</p>
+              <p>WhatsApp (Nigeria): <a href="https://wa.me/2348032078912" target="_blank" rel="noopener noreferrer">+234 803 207 8912</a></p>
               <p>International WhatsApp: <a href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">+44 7383 362268</a></p>
               <p>More contact details are coming soon.</p>
-              <a class="donate" href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              <div class="btn-row">
+                <a class="donate" href="https://wa.me/2348032078912" target="_blank" rel="noopener noreferrer">WhatsApp Nigeria <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <a class="donate" href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">WhatsApp International <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+              </div>
             </div>
           </div>
         </section>
@@ -2332,7 +2494,7 @@ button.donate:disabled {
           <p>Follow our outreach, read our stories and find out how you can help the next community.</p>
           <div class="connect-actions">
             <a class="donate" href="#donate">Donate <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-            <a class="ghost" href="#involve">Volunteer</a>
+            <a class="ghost" href="#volunteer">Volunteer</a>
           </div>
         </div>
       </div>
@@ -2389,7 +2551,7 @@ button.donate:disabled {
           <p class="footer-title">Get involved</p>
           <ul>
             <li><a href="#donate">Donate</a></li>
-            <li><a href="#involve">Volunteer</a></li>
+            <li><a href="#volunteer">Volunteer</a></li>
             <li><a href="#involve">Partner with us</a></li>
           </ul>
         </div>
@@ -2425,7 +2587,7 @@ button.donate:disabled {
           </summary>
           <ul>
             <li><a href="#donate">Donate</a></li>
-            <li><a href="#involve">Volunteer</a></li>
+            <li><a href="#volunteer">Volunteer</a></li>
             <li><a href="#involve">Partner with us</a></li>
           </ul>
         </details>
@@ -2435,7 +2597,7 @@ button.donate:disabled {
         <div class="footer-bottom">
           <p>© 2026 Rufus Olu Victoria Ajayi Foundation (ROVA)</p>
           <p>Baba Akosile Ule Jesu House, Adebayo Street, opposite Orire Hospital junction, Ado-Ekiti</p>
-          <p><a href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">WhatsApp: +44 7383 362268</a></p>
+          <p>WhatsApp: <a href="https://wa.me/2348032078912" target="_blank" rel="noopener noreferrer">+234 803 207 8912</a> (Nigeria), <a href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">+44 7383 362268</a> (international)</p>
           <p class="footer-credit">Photos: Unsplash contributors</p>
         </div>
       </div>
@@ -2451,6 +2613,7 @@ button.donate:disabled {
  *                  #outreach, #involve) and hides the others.
  * 3. setFavicon()  uses the logo as the browser-tab icon.
  * 5. initMenu()  opens and closes the phone menu.
+ * 8. initVolunteer()  Volunteer page: emergency contact rules and the application form.
  * 7. initDonate()  Donate page: account tabs, copy buttons and the donation details form.
  * 6. initSlideshows()  fades the founders photos every 5 seconds.
  * 4. initCarousels()  makes the blog carousel work: arrow buttons, dots, snap scrolling.
@@ -2539,6 +2702,53 @@ button.donate:disabled {
     });
   }
 
+  // Sends a form to a PHP script with fetch and shows the thank-you message when it works.
+  // check(form) may return a problem message to show before anything is sent.
+  function wireForm(form, endpoint, check) {
+    var status = form.querySelector('.form-status');
+    var thanks = form.parentNode.querySelector('.thanks');
+    var started = Date.now();
+
+    function fail(message) {
+      status.textContent = message;
+      status.hidden = false;
+      status.focus();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.hidden = true;
+      var problem = check ? check(form) : '';
+      if (problem) { return fail(problem); }
+
+      var data = new FormData(form);
+      data.set('elapsed', String(Date.now() - started));
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.firstChild.textContent;
+      button.disabled = true;
+      button.firstChild.textContent = 'Sending... ';
+
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (result.ok) {
+            form.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+          } else {
+            fail(result.message || 'Sorry, something went wrong. Please try again.');
+          }
+        })
+        .catch(function () {
+          fail('We could not send this just now. Please try again, or message us on WhatsApp +234 803 207 8912 (Nigeria) or +44 7383 362268 (international).');
+        })
+        .then(function () {
+          button.disabled = false;
+          button.firstChild.textContent = label;
+        });
+    });
+  }
+
   function initDonate() {
     var tabs = [].slice.call(document.querySelectorAll('.tab'));
     tabs.forEach(function (tab) {
@@ -2575,53 +2785,32 @@ button.donate:disabled {
 
     var form = document.getElementById('donation-form');
     if (!form) { return; }
-    var status = document.getElementById('donation-status');
-    var thanks = document.getElementById('donation-thanks');
-    var started = Date.now();
-    var MAX_BYTES = 5 * 1024 * 1024;
-    var TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
     form.elements.date.max = new Date().toISOString().slice(0, 10);
-
-    function fail(message) {
-      status.textContent = message;
-      status.className = 'form-status err';
-      status.hidden = false;
-      status.focus();
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      status.hidden = true;
+    wireForm(form, 'js/submit.php', function () {
       var file = form.elements.receipt.files[0];
-      if (!file) { return fail('Please attach your transaction receipt.'); }
-      if (TYPES.indexOf(file.type) === -1) { return fail('The receipt must be a JPG, PNG or PDF file.'); }
-      if (file.size > MAX_BYTES) { return fail('The receipt file is too large. Please upload a smaller file (5 MB or less).'); }
+      if (!file) { return 'Please attach your transaction receipt.'; }
+      if (['image/jpeg', 'image/png', 'application/pdf'].indexOf(file.type) === -1) { return 'The receipt must be a JPG, PNG or PDF file.'; }
+      if (file.size > 5 * 1024 * 1024) { return 'The receipt file is too large. Please upload a smaller file (5 MB or less).'; }
+      return '';
+    });
+  }
 
-      var data = new FormData(form);
-      data.set('elapsed', String(Date.now() - started));
-      var button = form.querySelector('button[type="submit"]');
-      var label = button.firstChild.textContent;
-      button.disabled = true;
-      button.firstChild.textContent = 'Sending... ';
+  function initVolunteer() {
+    var form = document.getElementById('volunteer-form');
+    if (!form) { return; }
+    var roles = [].slice.call(form.querySelectorAll('input[name="roles[]"]'));
+    var emergency = [form.elements.emergency_name, form.elements.emergency_phone];
 
-      fetch('js/submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-        .then(function (response) { return response.json(); })
-        .then(function (result) {
-          if (result.ok) {
-            form.hidden = true;
-            thanks.hidden = false;
-            thanks.focus();
-          } else {
-            fail(result.message || 'Sorry, something went wrong. Please try again.');
-          }
-        })
-        .catch(function () {
-          fail('We could not send your details just now. Please try again, or message us on WhatsApp +44 7383 362268.');
-        })
-        .then(function () {
-          button.disabled = false;
-          button.firstChild.textContent = label;
-        });
+    // The emergency contact is only required when an on-site role is ticked.
+    function updateEmergency() {
+      var onSite = roles.some(function (box) { return box.checked && box.hasAttribute('data-onsite'); });
+      emergency.forEach(function (field) { field.required = onSite; });
+    }
+    roles.forEach(function (box) { box.addEventListener('change', updateEmergency); });
+    updateEmergency();
+
+    wireForm(form, 'js/volunteer.php', function () {
+      return roles.some(function (box) { return box.checked; }) ? '' : 'Please choose at least one way you would like to volunteer.';
     });
   }
 
@@ -2674,6 +2863,7 @@ button.donate:disabled {
     initMenu();
     initSlideshows();
     initDonate();
+    initVolunteer();
   });
   window.addEventListener('hashchange', showView);
 })();
