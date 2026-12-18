@@ -877,7 +877,8 @@ dd {
 /* Founders and FAQ sections: always white with dark text, even when the visitor's device is
    in dark mode (the rest of the site follows the visitor's light or dark setting). */
 .story,
-.faq {
+.faq,
+.donate-sec {
   --paper: #FFFFFF;
   --ink: #17231D;
   --muted: #4B5A52;
@@ -1031,6 +1032,200 @@ dd {
 }
 
 
+/* 9h. DONATE PAGE ------------------------------------------------------------
+   Always white (see the note above 9f). Step 1 shows the bank details, step 2 is the form. */
+[hidden] { display: none !important; }
+.donate-sec {
+  padding: clamp(56px, 7vw, 96px) 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+.donate-sec .wrap {
+  width: min(860px, calc(100% - 2 * clamp(20px, 7.4vw, 120px)));
+  max-width: none;
+  padding: 0;
+}
+.donate-sec h2 {
+  margin: 16px 0 0;
+  font: 400 clamp(30px, 3.2vw, 44px)/.98 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.03em;
+}
+.donate-lead {
+  max-width: 560px;
+  margin: 16px 0 28px;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tab {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 500 17px/1 "Space Grotesk", system-ui, sans-serif;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bank {
+  padding: 8px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.bank > p {
+  max-width: 520px;
+  margin: 18px 0 16px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.bank > .donate { margin: 0 0 20px; }
+.bank-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bank-row:last-child { border-bottom: 0; }
+.bank-row .k {
+  flex: 0 0 150px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.bank-row .v {
+  flex: 1;
+  font: 500 20px/1.2 "Space Grotesk", system-ui, sans-serif;
+}
+.bank-row .num {
+  font-size: 26px;
+  letter-spacing: .04em;
+}
+.copy {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1 "Space Grotesk", system-ui, sans-serif;
+  cursor: pointer;
+}
+.copy:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dform {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field.full,
+.check,
+.form-actions,
+.form-status { grid-column: 1 / -1; }
+.field label {
+  font: 500 16px/1.2 "Space Grotesk", system-ui, sans-serif;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 17px/1.3 "Space Grotesk", system-ui, sans-serif;
+}
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+.field .hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--green);
+}
+.hp {                              /* trap for spam robots: people never see this field */
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+button.donate {
+  border: 0;
+  cursor: pointer;
+}
+button.donate:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.form-status {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.form-status.err {
+  background: #FDECEB;
+  color: #8A1F17;
+}
+.thanks {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.thanks h3 {
+  margin: 0 0 8px;
+  font: 500 28px/1.1 "Space Grotesk", system-ui, sans-serif;
+}
+.thanks p { margin: 0; }
+.privacy-note {
+  max-width: 560px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+
 /* 10. CLOSING BANDS AND CALL TO ACTION ---------------------------------------------------- */
 .connect {                         /* shown above the footer on every page */
   padding: 0;
@@ -1082,6 +1277,27 @@ dd {
   line-height: 1.2;
   color: rgba(255, 255, 255, .78);
 }
+.connect-actions {                 /* Donate and Volunteer buttons */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  text-shadow: none;
+}
+.connect-actions .ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, .75);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font: 500 20px/1 "Space Grotesk", system-ui, sans-serif;
+  text-decoration: none;
+}
+.connect-actions .ghost:hover { background: rgba(255, 255, 255, .22); }
 .strip {                           /* gold strip of links that scrolls sideways, about 71px tall */
   overflow: hidden;
   background: var(--gold-soft);
@@ -1299,6 +1515,11 @@ dd {
   .faq-grid { grid-template-columns: 1fr; row-gap: 32px; }
   .faq-list { gap: 16px; }
   .faq-list details p { font-size: 18px; }
+  .tabs { display: flex; }
+  .tab { flex: 1; padding: 12px 8px; }
+  .bank-row { flex-wrap: wrap; gap: 6px 16px; }
+  .bank-row .k { flex-basis: 100%; }
+  .dform { grid-template-columns: 1fr; }
   .mission-head, .mission-grid { grid-template-columns: 1fr; row-gap: 28px; }
   .mission-head p { margin-left: 0; }
   .mission-photo { aspect-ratio: 4 / 3; }
@@ -1340,7 +1561,7 @@ dd {
               <a href="#blog">Blog</a>
               <a href="#involve">Contact</a>
             </nav>
-            <a class="donate" href="#involve">Donate Now <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="donate" href="#donate">Donate Now <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           </div>
         </div>
       </div>
@@ -1566,7 +1787,7 @@ dd {
             <div class="three">
               <div>
                 <h3>Donate</h3>
-                <p>Your gift supports learning materials and practical help for pupils and families. Donation details are coming soon.</p>
+                <p>Your gift supports learning materials and practical help for pupils and families. <a href="#donate">See how to give.</a></p>
               </div>
               <div>
                 <h3>Volunteer</h3>
@@ -1875,6 +2096,117 @@ dd {
         </section>
       </div>
 
+      <!-- PAGE: Donate  (#donate) -->
+      <div class="view" id="donate" data-title="Donate">
+        <!-- SECTION: Page heading -->
+        <div class="page-h">
+          <div class="wrap">
+            <h1>Donate</h1>
+            <p>Every gift, however modest, says that every child deserves support.</p>
+          </div>
+        </div>
+
+        <!-- SECTION: Step 1, make your gift (one tab for each account) -->
+        <section class="donate-sec">
+          <div class="wrap">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Step 1</span>
+            <h2>Make your gift</h2>
+            <p class="donate-lead">Choose the account for where you are giving from. Keep your transfer receipt, because you will upload it in step 2.</p>
+            <div class="tabs" role="tablist" aria-label="Where are you giving from?">
+              <button type="button" class="tab" role="tab" id="tab-ng" aria-selected="true" aria-controls="panel-ng">From Nigeria</button>
+              <button type="button" class="tab" role="tab" id="tab-intl" aria-selected="false" aria-controls="panel-intl">From abroad</button>
+            </div>
+            <div class="bank" id="panel-ng" role="tabpanel" aria-labelledby="tab-ng">
+              <div class="bank-row"><span class="k">Bank</span><span class="v">Zenith Bank</span></div>
+              <div class="bank-row"><span class="k">Account name</span><span class="v">Rufus Olusanya Ajayi</span></div>
+              <div class="bank-row"><span class="k">Account number</span><span class="v num">2330295057</span><button type="button" class="copy" data-copy="2330295057">Copy</button></div>
+              <div class="bank-row"><span class="k">Currency</span><span class="v">Nigerian naira (NGN)</span></div>
+            </div>
+            <div class="bank" id="panel-intl" role="tabpanel" aria-labelledby="tab-intl" hidden>
+              <p>Our account for gifts from outside Nigeria is being set up. Message us on WhatsApp and we will send you the transfer details.</p>
+              <a class="donate" href="https://wa.me/447383362268" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Step 2, tell us about your gift (sent by js/submit.php) -->
+        <section class="donate-sec">
+          <div class="wrap">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>Step 2</span>
+            <h2>Tell us about your gift</h2>
+            <p class="donate-lead">After you have given, fill in this form and attach your receipt so we can confirm your gift and thank you.</p>
+            <form id="donation-form" class="dform" method="post" action="js/submit.php" enctype="multipart/form-data">
+                <div class="field">
+                  <label for="d-name">Full name</label>
+                  <input id="d-name" name="name" type="text" required maxlength="120" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="d-email">Email address</label>
+                  <input id="d-email" name="email" type="email" required maxlength="160" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="d-phone">Phone or WhatsApp (optional)</label>
+                  <input id="d-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="d-country">Country</label>
+                  <input id="d-country" name="country" type="text" required maxlength="80" autocomplete="country-name">
+                </div>
+                <div class="field">
+                  <label for="d-amount">Amount given</label>
+                  <input id="d-amount" name="amount" type="number" required min="1" step="any" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="d-currency">Currency</label>
+                  <select id="d-currency" name="currency" required><option>NGN</option><option>GBP</option><option>USD</option><option>EUR</option><option>Other</option></select>
+                </div>
+                <div class="field">
+                  <label for="d-date">Date of transfer</label>
+                  <input id="d-date" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="d-account">Account you paid into</label>
+                  <select id="d-account" name="account" required><option>Nigeria account (Zenith Bank)</option><option>Foreign account</option></select>
+                </div>
+                <div class="field">
+                  <label for="d-bank">Bank or app you sent from (optional)</label>
+                  <input id="d-bank" name="from_bank" type="text" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="d-ref">Transaction reference (optional)</label>
+                  <input id="d-ref" name="reference" type="text" maxlength="80">
+                </div>
+                <div class="field full">
+                  <label for="d-message">Message (optional)</label>
+                  <textarea id="d-message" name="message" maxlength="1000" rows="4"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="d-receipt">Transaction receipt</label>
+                  <input id="d-receipt" name="receipt" type="file" required accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf">
+                  <span class="hint">A screenshot, photo or PDF of your transfer receipt. JPG, PNG or PDF, up to 5 MB.</span>
+                </div>
+              <div class="hp" aria-hidden="true">
+                <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <input type="hidden" name="elapsed" value="0">
+              <label class="check">
+                <input type="checkbox" name="consent" value="yes" required>
+                <span>I agree that ROVA Foundation may use these details to confirm and acknowledge my donation.</span>
+              </label>
+              <p id="donation-status" class="form-status" role="status" tabindex="-1" hidden></p>
+              <div class="form-actions">
+                <button type="submit" class="donate">Send my donation details <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+              </div>
+            </form>
+            <div id="donation-thanks" class="thanks" role="status" tabindex="-1" hidden>
+              <h3>Thank you</h3>
+              <p>We have received your details and will confirm your gift once the transfer is verified.</p>
+            </div>
+            <p class="privacy-note">We use these details only to confirm and thank you for your gift. Your receipt is sent to the Foundation by email. It is not published and not stored on this website.</p>
+          </div>
+        </section>
+      </div>
+
       <!-- PAGE: Get Involved  (#involve) -->
       <div class="view" id="involve" data-title="Get Involved">
         <!-- SECTION: Page heading -->
@@ -1956,7 +2288,7 @@ dd {
               <span>How can I support ROVA’s work?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <p>You can support our mission by volunteering, giving learning materials, recommending a school or community for an outreach, or partnering with us. Donation details are coming soon.</p>
+            <p>You can support our mission by donating through our Donate page, volunteering, giving learning materials, recommending a school or community for an outreach, or partnering with us.</p>
           </details>
           <details name="faq">
             <summary>
@@ -1998,6 +2330,10 @@ dd {
           <span class="badge"><span class="dot" aria-hidden="true"></span>Get Involved</span>
           <h2 id="connect-title">Stay Connected With ROVA’s Mission</h2>
           <p>Follow our outreach, read our stories and find out how you can help the next community.</p>
+          <div class="connect-actions">
+            <a class="donate" href="#donate">Donate <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="ghost" href="#involve">Volunteer</a>
+          </div>
         </div>
       </div>
       <div class="strip">
@@ -2052,7 +2388,7 @@ dd {
         <div>
           <p class="footer-title">Get involved</p>
           <ul>
-            <li><a href="#involve">Donate</a></li>
+            <li><a href="#donate">Donate</a></li>
             <li><a href="#involve">Volunteer</a></li>
             <li><a href="#involve">Partner with us</a></li>
           </ul>
@@ -2088,7 +2424,7 @@ dd {
             <span class="plus" aria-hidden="true"></span>
           </summary>
           <ul>
-            <li><a href="#involve">Donate</a></li>
+            <li><a href="#donate">Donate</a></li>
             <li><a href="#involve">Volunteer</a></li>
             <li><a href="#involve">Partner with us</a></li>
           </ul>
@@ -2115,6 +2451,7 @@ dd {
  *                  #outreach, #involve) and hides the others.
  * 3. setFavicon()  uses the logo as the browser-tab icon.
  * 5. initMenu()  opens and closes the phone menu.
+ * 7. initDonate()  Donate page: account tabs, copy buttons and the donation details form.
  * 6. initSlideshows()  fades the founders photos every 5 seconds.
  * 4. initCarousels()  makes the blog carousel work: arrow buttons, dots, snap scrolling.
  */
@@ -2202,6 +2539,92 @@ dd {
     });
   }
 
+  function initDonate() {
+    var tabs = [].slice.call(document.querySelectorAll('.tab'));
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (other) {
+          var on = other === tab;
+          other.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+
+    [].forEach.call(document.querySelectorAll('[data-copy]'), function (button) {
+      button.addEventListener('click', function () {
+        var text = button.getAttribute('data-copy');
+        var label = button.textContent;
+        function done() {
+          button.textContent = 'Copied';
+          setTimeout(function () { button.textContent = label; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var box = document.createElement('textarea');
+          box.value = text;
+          document.body.appendChild(box);
+          box.select();
+          document.execCommand('copy');
+          document.body.removeChild(box);
+          done();
+        }
+      });
+    });
+
+    var form = document.getElementById('donation-form');
+    if (!form) { return; }
+    var status = document.getElementById('donation-status');
+    var thanks = document.getElementById('donation-thanks');
+    var started = Date.now();
+    var MAX_BYTES = 5 * 1024 * 1024;
+    var TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
+    form.elements.date.max = new Date().toISOString().slice(0, 10);
+
+    function fail(message) {
+      status.textContent = message;
+      status.className = 'form-status err';
+      status.hidden = false;
+      status.focus();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.hidden = true;
+      var file = form.elements.receipt.files[0];
+      if (!file) { return fail('Please attach your transaction receipt.'); }
+      if (TYPES.indexOf(file.type) === -1) { return fail('The receipt must be a JPG, PNG or PDF file.'); }
+      if (file.size > MAX_BYTES) { return fail('The receipt file is too large. Please upload a smaller file (5 MB or less).'); }
+
+      var data = new FormData(form);
+      data.set('elapsed', String(Date.now() - started));
+      var button = form.querySelector('button[type="submit"]');
+      var label = button.firstChild.textContent;
+      button.disabled = true;
+      button.firstChild.textContent = 'Sending... ';
+
+      fetch('js/submit.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (result.ok) {
+            form.hidden = true;
+            thanks.hidden = false;
+            thanks.focus();
+          } else {
+            fail(result.message || 'Sorry, something went wrong. Please try again.');
+          }
+        })
+        .catch(function () {
+          fail('We could not send your details just now. Please try again, or message us on WhatsApp +44 7383 362268.');
+        })
+        .then(function () {
+          button.disabled = false;
+          button.firstChild.textContent = label;
+        });
+    });
+  }
+
   function initCarousels() {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     [].forEach.call(document.querySelectorAll('.carousel'), function (track) {
@@ -2250,6 +2673,7 @@ dd {
     initCarousels();
     initMenu();
     initSlideshows();
+    initDonate();
   });
   window.addEventListener('hashchange', showView);
 })();
